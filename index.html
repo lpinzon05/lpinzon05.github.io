@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laura Pinzón Peña · Portfolio</title>
+<meta name="claude:search" content="Portfolio personal bilingüe (español e inglés) de una estudiante de Geografía especializada en análisis espacial, SIG y gemelos digitales para Smart City. Abre con un plano histórico de Sevilla de 1884 y sigue con estética de atlas impreso en Times New Roman, con mapas, proyectos y formación. Incluye perfil, experiencia, proyectos destacados como un gemelo digital de barrio, visores 3D, galería de cartografía, memorias completas en PDF, trabajos en desarrollo, formación, herramientas y contacto con enlace para descargar el CV; un CV online.">
+<style>
+/* VOICE formal and precise: a geographer's atlas, not a tech landing page
+   IDEA a printed topographic sheet (MTN style): neatlines, graticule ticks, legend box, scale bar and north arrow; the CV is the map's margin
+   PICTURE full-width contour sheet with an extruded city block and a route, framed by a coordinate neatline
+   COLOUR white paper, black ink, sepia contours #8a5a2b, hydrographic blue #2e6a96 on pale water #e3eef4, one cartographic red #a61e22
+   TYPE Times New Roman throughout, as she asked
+   LAYOUT laptop: legend box over the left of the sheet; phone: sheet, then legend box, then sections stacked */
+:root{color-scheme:light dark;--sea:light-dark(#e3eef4,#14202a);--land:light-dark(#ffffff,#111315);--wash:light-dark(#f3f6f7,#171b1f);--ink:light-dark(#1a1a1a,#e9e7e2);--soft:light-dark(#4d4d4d,#b5b2ab);--brown:light-dark(#8a5a2b,#d29a62);--blue:light-dark(#2e6a96,#7fb2d8);--mag:light-dark(#a61e22,#e8696b);--line:light-dark(#1a1a1a2e,#e9e7e233);--block:light-dark(#ffffff,#15181b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--land);color:var(--ink);font:17px/1.55 "Times New Roman",Times,"Liberation Serif",serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,40px);margin-bottom:28px;padding-bottom:10px;border-bottom:3px double var(--ink)}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(40px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--land);border-bottom:1px solid var(--ink)}
+nav .wrap{display:flex;gap:4px 24px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-size:19px;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;padding:8px 0;color:var(--soft);font-size:17px}
+#lang{font:inherit;font-size:16px;background:var(--land);color:var(--ink);border:1px solid var(--ink);padding:6px 14px;min-height:36px;cursor:pointer;flex:none}
+#lang:hover{background:var(--ink);color:var(--land)}
+#lang:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.hero{position:relative;background:#efe4c9;overflow:hidden;min-height:min(86svh,760px);display:flex;align-items:center;border-bottom:1px solid var(--ink)}
+.map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo-hero{object-fit:cover;object-position:62% 55%;background:var(--sea)}
+.legend{position:relative;z-index:2;max-width:460px;box-shadow:0 0 0 6px #efe4c9,0 0 0 7px #3b2a1a;margin:clamp(32px,5vw,64px) 0 clamp(32px,5vw,64px) max(6vw,20px);background:var(--land);border:3px double var(--ink);padding:28px 30px 24px}
+.legend .role{font-size:20px;font-style:italic;color:var(--brown);margin:12px 0 14px}
+.legend p{color:var(--soft)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:18px 0 20px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
+.facts dt{color:var(--soft);font-style:italic}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--ink);font-size:17px;text-decoration:none;background:var(--land)}
+.btn.main{background:var(--ink);color:var(--land)}
+.btn:hover{background:var(--sea);color:var(--ink)}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+.scale{position:absolute;z-index:2;right:max(5vw,16px);bottom:22px;background:var(--land);border:1px solid var(--ink);padding:6px 12px;font-size:14px;display:flex;gap:10px;align-items:center;font-style:italic}
+.scale i{display:block;width:100px;height:6px;background:linear-gradient(90deg,var(--ink) 25%,transparent 25% 50%,var(--ink) 50% 75%,transparent 75%);border:1px solid var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.lead{font-size:22px;line-height:1.45;max-width:none}
+.aims{list-style:none;padding:0;margin:0;display:grid;gap:18px;border-left:1px solid var(--line);padding-left:clamp(20px,3vw,36px)}
+.aims li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start}
+.aims svg{width:28px;height:28px}
+.sea{background:var(--wash)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);background:var(--land);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;padding:clamp(22px,3vw,36px);margin:5px}
+.when{font-style:italic;color:var(--brown);white-space:nowrap}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:10px}
+ul.tags{display:flex;flex-wrap:wrap;gap:2px 0;margin:12px 0 0;padding:10px 0 0;list-style:none;border-top:1px solid var(--line);font-style:italic;color:var(--soft);font-size:16px}
+ul.tags li:not(:last-child)::after{content:"·";margin:0 .55em;font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:899px){.grid.three{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;margin:5px;background:var(--block);display:flex;flex-direction:column}
+.card .art{position:relative;aspect-ratio:16/9;background:var(--sea);border-bottom:1px solid var(--ink);overflow:hidden}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .txt{padding:22px 26px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .meta{font-size:16px;color:var(--brown);font-style:italic}
+.slot{border-style:dashed;background:transparent}
+.slot .art{background:repeating-linear-gradient(135deg,transparent 0 12px,var(--line) 12px 13px);display:grid;place-items:center;border-bottom-style:dashed}
+.slot .art span{background:var(--land);border:1px dashed var(--ink);padding:6px 12px;font-size:15px}
+.feat{grid-column:1/-1;flex-direction:row}
+.feat .art{flex:1.3;aspect-ratio:auto;min-height:360px;border-bottom:0;border-right:1px solid var(--ink)}
+.feat .txt{flex:1;justify-content:center}
+.feat ul{margin:4px 0 0;padding-left:20px}
+.photo{background:#fff}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.feat.rev{flex-direction:row-reverse}
+.feat.rev .art{border-right:0;border-left:1px solid var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 4px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpis dt{font-size:14px;color:var(--soft);line-height:1.3;font-style:italic}
+.kpis dd{margin:4px 0 0;font-size:26px;font-weight:700;white-space:nowrap;font-variant-numeric:lining-nums}
+.wip{display:inline-block;border:1px solid var(--mag);color:var(--mag);font-style:normal;padding:0 8px;margin-right:8px;font-size:14px}
+.need{font-size:16px;color:var(--soft)}
+.doc{font-size:17px;margin:4px 0 14px}.doc a{color:var(--mag);text-underline-offset:3px}
+.docs{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}.docs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--ink)}.docs b{font-weight:400;font-size:19px}.docs span{grid-column:1;font-size:14px;color:var(--brown);font-style:italic}.docs a{grid-row:1/3;grid-column:2;color:var(--mag);text-underline-offset:3px;white-space:nowrap}
+@media(max-width:600px){.docs li{grid-template-columns:minmax(0,1fr)}.docs a{grid-row:auto;grid-column:1}}
+.intro{color:var(--soft);margin:-14px 0 26px;font-style:italic}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.gal figure{margin:0}
+.subh{margin:56px 0 18px;font-size:26px;font-weight:400;border-top:1px solid var(--ink);padding-top:22px}
+.gal a{display:block;background:#fff;border:1px solid var(--ink);padding:6px}
+.gal img{display:block;width:100%;aspect-ratio:1800/1272;object-fit:contain}
+.gal a:hover{outline:1px solid var(--ink);outline-offset:3px}
+.gal a:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+.gal figcaption{padding:10px 2px 0;display:grid;gap:2px;font-size:16px;line-height:1.35}
+.gal figcaption b{font-weight:400}
+.gal figcaption span{font-size:14px;color:var(--brown);font-style:italic}
+.two-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;font-size:16px}
+.two-l ul{margin:4px 0 0;padding-left:18px}
+.two-l li{margin-bottom:6px}
+.duo{display:grid;grid-template-rows:1fr 1fr;background:#fff}
+.duo img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.duo img+img{border-top:1px solid var(--ink)}
+.duo .cap{position:absolute;left:10px;bottom:10px;background:var(--land);border:1px solid var(--ink);padding:2px 8px;font-size:14px;font-style:italic}
+.sep{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin:0 9px;vertical-align:4px;font-size:0;opacity:.7}
+.tl{display:grid;gap:0;border-left:1px solid var(--ink);margin-left:6px}
+.tl>div{position:relative;padding:0 0 26px 26px}
+.tl>div::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;background:var(--land);border:1.5px solid var(--ink);transform:rotate(45deg)}
+.tl ul{margin:6px 0 0;padding-left:20px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}
+.sk{padding:0}
+.sk h3{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:20px}
+.sk h3 svg{width:24px;height:24px;flex:none}
+.sk ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink)}
+.sk li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.sk li:first-child{border-top:1px solid var(--ink)}
+.sk li em{font-size:15px;color:var(--brown);white-space:nowrap}
+footer{background:var(--ink);color:var(--land)}
+footer h2{color:var(--land);border-color:var(--land)}
+footer .btn{background:transparent;border-color:var(--land);color:var(--land)}
+footer .btn.main{background:var(--land);color:var(--ink)}
+footer .btn:hover{background:var(--soft);color:var(--land)}
+footer small{display:block;margin-top:36px;opacity:.75;font-size:14px;font-style:italic}
+@media(max-width:899px){.hero{display:block;min-height:0}.map{position:relative;height:340px}.legend{margin:16px;max-width:none}.scale{bottom:auto;top:290px}.two,.job{grid-template-columns:minmax(0,1fr)}.aims{border-left:0;padding-left:0}.skills,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.feat,.feat.rev{flex-direction:column}.feat .art,.feat.rev .art{border-right:0;border-left:0;border-bottom:1px solid var(--ink);min-height:260px}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}nav a{flex:none}nav b{display:none}.kpis,.two-l{grid-template-columns:minmax(0,1fr)}.grid,.gal,.skills{grid-template-columns:minmax(0,1fr)}.legend{padding:22px 20px 18px}.map{height:280px}.scale{display:none}.card .txt{padding:18px 18px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{display:grid!important;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(28px,4vw,56px) max(6vw,20px);background:#efe4c9!important;min-height:0!important}
+.hero .legend{margin:0;max-width:none}
+.portrait{float:right;width:112px;margin:2px 0 10px 18px;padding:4px;background:#fff;border:1px solid var(--ink)}.portrait img{display:block;width:100%;height:auto}
+.seal{display:block;width:150px;height:auto;background:#fff;padding:6px;margin-bottom:22px}
+@media(max-width:600px){.portrait{width:88px}}
+.plate{margin:0;justify-self:center;background:#fff;padding:10px;border:1px solid #3b2a1a;box-shadow:0 0 0 6px #efe4c9,0 0 0 7px #3b2a1a}
+.plate img{display:block;width:100%;max-height:min(72svh,640px);object-fit:contain}
+.plate figcaption{font-size:14px;font-style:italic;color:#3b2a1a;padding-top:8px;text-align:center}
+@media(max-width:899px){.hero{grid-template-columns:minmax(0,1fr)}.plate{max-width:520px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Laura Pinzón Peña</b><a href="#perfil">Perfil</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#visores">Visores</a><a href="#cartografia">Cartografía</a><a href="#formacion">Formación</a><a href="#herramientas">Herramientas</a><a href="#contacto">Contacto</a><button id="lang" type="button" aria-label="View in English">English</button></div></nav>
+
+<header class="hero">
+  
+  <div class="legend">
+    <figure class="portrait"><img src="img/laura-foto.jpg" alt="Retrato de Laura Pinzón Peña"></figure>
+    <h1>Laura Pinzón Peña</h1>
+    <div class="role">Geógrafa en formación<span class="sep">·</span>Análisis espacial y gemelos digitales</div>
+    <p>Analizo el territorio con SIG y construyo gemelos digitales de la ciudad, de la nube de puntos LiDAR al modelo 3D que ayuda a planificarla.</p>
+    <dl class="facts">
+      <dt>Base</dt><dd>Sevilla, España</dd>
+      <dt>Estudios</dt><dd>Grado en Geografía y Gestión del Territorio, Universidad de Sevilla</dd>
+      <dt>Enfoque</dt><dd>Smart City, gemelos digitales, SIG</dd>
+    </dl>
+    <div class="btns"><a class="btn main" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a><a class="btn" href="https://drive.google.com/file/d/1qXB8x4YQxdQZwM9Bpv4leD1LNZyNrjsJ/view" target="_blank" rel="noopener">Descargar CV</a></div>
+  </div>
+  <figure class="plate"><img src="img/plano-sevilla-1884.jpg" alt="Plano de Sevilla de 1884, levantado por el Cuerpo de Estado Mayor del Ejército"><figcaption>Plano de Sevilla, 1884. Cuerpo de E. M. del Ejército, Depósito de la Guerra.</figcaption></figure>
+
+</header>
+
+<section class="band" id="perfil"><div class="wrap two">
+  <div>
+    <h2>De la cartografía a la ciudad digital</h2>
+    <p class="lead">Estudiante de Geografía y Gestión del Territorio en la Universidad de Sevilla, especializada en Tecnologías de la Información Geográfica y gemelos digitales.</p>
+    <p>Trabajo con QGIS y ArcGIS Pro a nivel avanzado, proceso nubes de puntos LiDAR y construyo modelos 3D urbanos con ArcGIS Urban y CityEngine. Mis proyectos responden a preguntas reales de la ciudad, de los tiempos de emergencia a la turistificación de un barrio, y terminan en propuestas medibles. Quiero aportar ese análisis a equipos de Smart City, planificación urbana y geomática.</p>
+  </div>
+  <ul class="aims">
+    <li><svg viewBox="0 0 28 28"><path d="M3 22c4-6 8-6 11-2s7 4 11-3" fill="none" stroke="var(--brown)" stroke-width="2.5"/><path d="M3 15c4-5 8-5 11-1s7 3 11-3" fill="none" stroke="var(--brown)" stroke-width="1.5" opacity=".6"/></svg><div><h3>Análisis espacial</h3>Geoprocesos, cartografía digital y ciencia de datos espaciales con QGIS y ArcGIS Pro.</div></li>
+    <li><svg viewBox="0 0 28 28"><path d="M4 20l10-6 10 6-10 6z" fill="var(--sea)" stroke="var(--ink)" stroke-width="1.5"/><path d="M8 18V8l6-4 6 4v10l-6 4z" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/></svg><div><h3>Gemelos digitales</h3>Modelado 3D desde nubes de puntos LiDAR y entornos urbanos en ArcGIS CityEngine y ArcGIS Urban.</div></li>
+    <li><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="none" stroke="var(--mag)" stroke-width="2"/><path d="M14 4v20M4 14h20" stroke="var(--mag)" stroke-width="1.5"/><circle cx="14" cy="14" r="3" fill="var(--mag)"/></svg><div><h3>Smart City</h3>Big data e inteligencia artificial aplicados a la planificación territorial y urbana.</div></li>
+  </ul>
+</div></section>
+
+<section class="band sea" id="experiencia"><div class="wrap">
+  <h2>Experiencia</h2>
+  <article class="job">
+    <div>
+      <div class="when">Nov 2026 – May 2027<span class="sep">·</span>En curso</div>
+      <h3 style="font-size:26px;margin:6px 0 8px">Prácticas en SIG</h3>
+      <p><b>Colegio Oficial de Ingenieros Industriales de Andalucía Occidental</b></p>
+      <ul class="tags"><li>QGIS</li><li>PGOU</li><li>Planeamiento urbanístico</li><li>Suelo industrial</li><li>Visor web</li></ul>
+    </div>
+    <ul>
+      <li>Actualización del visor cartográfico del Colegio sobre suelo industrial, el <a href="https://csia.sueloindustrial.eu:10443/" target="_blank" rel="noopener">Catálogo de Suelo Industrial de Andalucía</a>.</li>
+      <li>Trabajo con el planeamiento urbanístico (PGOU) para identificar y clasificar el suelo industrial.</li>
+      <li>Edición y mantenimiento de la información geográfica en QGIS.</li>
+    </ul>
+  </article>
+  <article class="job" style="margin-top:28px">
+    <div>
+      <div class="when">Oct 2025 – Dic 2025</div>
+      <h3 style="font-size:26px;margin:6px 0 8px">Analista de gemelos digitales (prácticas)</h3>
+      <p><b>TCA Cartografía y Geomática, S.A.</b></p>
+      <ul class="tags"><li>LiDAR</li><li>ArcGIS Pro</li><li>ArcGIS CityEngine</li><li>ArcGIS Urban</li><li>Patrimonio</li></ul>
+    </div>
+    <ul>
+      <li><b>Proyecto de gemelo digital:</b> modelado 3D de alta precisión de la Iglesia de la Magdalena (Sevilla) mediante el procesamiento de nubes de puntos LiDAR.</li>
+      <li>Generación de entornos urbanos inteligentes y visualización avanzada con ArcGIS CityEngine y ArcGIS Urban.</li>
+      <li>Gestión y análisis de geodatos complejos en ArcGIS Pro para crear réplicas digitales funcionales aplicadas al patrimonio arquitectónico.</li>
+    </ul>
+  </article>
+</div></section>
+
+<section class="band" id="proyectos"><div class="wrap">
+  <h2>Proyectos destacados</h2>
+  <div class="grid">
+    <article class="card feat">
+      <div class="art duo" style="aspect-ratio:auto"><img src="img/triana-vista-rio.jpg" alt="Gemelo digital de Triana desde el río, con el puente de Triana y los edificios coloreados por uso"><img src="img/triana-plantas-uso.jpg" alt="Gemelo digital de Triana con cada edificio dividido en plantas coloreadas por uso"><span class="cap">Capturas del gemelo en ArcGIS Pro</span></div>
+      <div class="txt">
+        <div class="meta"><span class="wip">En curso</span> Trabajo de Fin de Grado<span class="sep">·</span>Defensa en junio de 2027</div>
+        <h3 style="font-size:28px">Gemelo digital de Triana: turistificación entre 2008 y 2026</h3>
+        <p>Un gemelo digital del barrio de Triana para medir cómo el turismo ha transformado su vivienda y su comercio. Cada edificio está dividido en plantas con su uso, y el modelo se alimenta de tres bases: comercio, vivienda turística y alojamiento reglado.</p>
+        <dl class="kpis"><div><dt>Edificios LOD2 con techos de LiDAR</dt><dd>7.505</dd></div><div><dt>Plantas con su uso</dt><dd>40.071</dd></div><div><dt>Años de comercio inventariados</dt><dd>2008–2026</dd></div></dl>
+        <div class="two-l">
+          <div><b>Hecho</b><ul><li>Modelo 3D en LOD1, LOD2 y LOD3 (19 hitos), mobiliario, puentes y 95 paradas de bus y Sevici con su estado cada 10 minutos</li><li>Alojamiento turístico por planta desde el Registro de Turismo de Andalucía y el Catastro</li><li>Cubo espacio-temporal de vivienda turística 2016-2025 en hexágonos de 50 m: un núcleo persistente en el frente fluvial</li></ul></div>
+          <div><b>En marcha</b><ul><li>Inventario de comercio de campo 2008-2026 con Street View</li><li>Modelo de flujos de turistas con Network Analyst, validado con conteos</li><li>Escenario a 2030: gemelo predictivo</li></ul></div>
+        </div>
+        <p class="need">Facultad de Geografía e Historia, Universidad de Sevilla. Tutores: Arsenio Villar Lama y Andrea Ruiz Romera. Incluye datos de reseñas y sentimiento cedidos por CONTURSA (Data Appeal).</p>
+        <ul class="tags"><li>ArcGIS Pro</li><li>3D Analyst</li><li>Network Analyst</li><li>Spatial Analyst</li><li>ArcGIS Urban</li><li>Data Pipelines</li><li>Notebooks</li></ul>
+      </div>
+    </article>
+    <article class="card feat rev">
+      <div class="art photo"><img src="img/bomberos.jpg" alt="Vista 3D de Los Remedios con LiDAR: torres en rojo donde la última planta queda fuera del alcance de la autoescala"></div>
+      <div class="txt">
+        <div class="meta">Áreas de influencia<span class="sep">·</span>Emergencias<span class="sep">·</span>LiDAR 3D<span class="sep">·</span>2026</div>
+        <h3 style="font-size:28px">El Parque de Bomberos Oeste y el alcance real de la autoescala</h3>
+        <p>Sevilla tiene cuatro parques de bomberos y ninguno al oeste del río. Diagnostiqué la situación ex ante con áreas de influencia, umbrales y alcances, y evalué un nuevo Parque Oeste en el solar de Los Gordales. Con la nube de puntos LiDAR comprobé, edificio por edificio, si la autoescala llega a la última planta.</p>
+        <dl class="kpis"><div><dt>Tiempo medio a Triana y Los Remedios</dt><dd>6,6 → 4,1 min</dd></div><div><dt>Vecinos del oeste a 6 min o menos</dt><dd>99,3 %</dd></div><div><dt>Personas en edificios altos sin posición útil de escala</dt><dd>30.275</dd></div></dl>
+        <p class="doc"><a href="https://drive.google.com/file/d/1sLJHCPPLWdMyqF39LU9d8XxbuxTDIvy9/view" target="_blank" rel="noopener">Leer la memoria completa (PDF)</a></p>
+        <p class="need">Práctica de SIGs Aplicados al Análisis Socioeconómico, Universidad de Sevilla. Profesores: J. G. Moreno Navarro y Gustavo A. Contreras Cabrera.</p>
+        <ul class="tags"><li>QGIS 3.34</li><li>Python</li><li>Análisis de redes</li><li>LiDAR PNOA 2024</li><li>Catastro</li></ul>
+      </div>
+    </article>
+    <article class="card feat">
+      <div class="art photo"><img src="img/refugios.jpg" alt="Mapa de Sevilla con el tiempo a pie hasta el refugio climático más cercano, de azul (menos de 10 minutos) a rojo (más de 60)"></div>
+      <div class="txt">
+        <div class="meta">Accesibilidad<span class="sep">·</span>Clima urbano<span class="sep">·</span>Equidad<span class="sep">·</span>2026</div>
+        <h3 style="font-size:28px">Isócronas térmicas: refugios climáticos y población mayor</h3>
+        <p>¿Qué parte de la población de 65 años o más llega a pie a un refugio climático abierto en 10 minutos, hora a hora en un día de julio? Recorrí la red peatonal real desde 110.974 portales y penalicé cada tramo de calle según la sombra calculada con LiDAR.</p>
+        <dl class="kpis"><div><dt>Cobertura a las 17:00, hoy</dt><dd>1,1 %</dd></div><div><dt>Pensión más baja frente a la más alta</dt><dd>0,8 % / 6,0 %</dd></div><div><dt>Abriendo 10 edificios públicos</dt><dd>19,4 %</dd></div></dl>
+        <p class="doc"><a href="https://drive.google.com/file/d/13FkDBYONVEb40dc8iOqICR90N3zi0i2g/view" target="_blank" rel="noopener">Leer la memoria completa (PDF)</a></p>
+        <p class="need">Práctica de SIGs Aplicados al Análisis Socioeconómico, Universidad de Sevilla. Profesores: J. G. Moreno Navarro y Gustavo A. Contreras Cabrera.</p>
+        <ul class="tags"><li>QGIS 3.34</li><li>PyQGIS</li><li>GRASS GIS</li><li>GDAL<span class="sep">·</span>NumPy</li><li>Sombras con LiDAR</li></ul>
+      </div>
+    </article>
+        <article class="card feat rev">
+      <div class="art photo"><img src="img/teide-scene-ruta.jpg" alt="Escena 3D del Teide con la ruta de evacuación de menor esfuerzo desde la víctima hasta el puesto de mando"></div>
+      <div class="txt">
+        <div class="meta">Emergencias<span class="sep">·</span>Análisis ráster<span class="sep">·</span>Escenas 3D<span class="sep">·</span>2026</div>
+        <h3 style="font-size:28px">Búsqueda y rescate en el Teide: del análisis ráster al gemelo digital</h3>
+        <p>En alta montaña un radio de búsqueda no sirve: el relieve decide hasta dónde llega una patrulla. Con el MDT de 5 m construí una superficie de fricción (pendiente 60 %, rugosidad 20 %, cobertura 20 %), elegí por multicriterio el puesto de mando, delimité las fases de búsqueda con isócronas de esfuerzo, tracé la ruta de evacuación de menor coste y mapeé las zonas sin cobertura de radio. Después sometí el modelo a una gran nevada y a una colada de lava.</p>
+        <dl class="kpis"><div><dt>Fases de búsqueda por isócronas de esfuerzo</dt><dd>7</dd></div><div><dt>Pendiente media desde la fase 4</dt><dd>54°</dd></div><div><dt>Esfuerzo de evacuación con nieve</dt><dd>×3</dd></div></dl>
+        <p class="doc"><a href="https://drive.google.com/file/d/1utPmS6-_Cffvj0E55Hwas0ANv55ewQOx/view" target="_blank" rel="noopener">Leer la memoria completa (PDF)</a></p>
+        <p class="need">Práctica de SIG: Datos Ráster, Universidad de Sevilla, curso 2025-26. <a href="#visores">Ver las escenas 3D interactivas</a>.</p>
+        <ul class="tags"><li>ArcGIS Pro</li><li>Spatial Analyst</li><li>MDT05 PNOA</li><li>Distance Accumulation</li><li>Viewshed</li><li>ArcGIS Online</li></ul>
+      </div>
+    </article>
+    <article class="card feat">
+      <div class="art"><svg id="cloud" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nube de puntos de la fachada de una iglesia con torre"></svg></div>
+      <div class="txt">
+        <div class="meta">Gemelo digital<span class="sep">·</span>Patrimonio<span class="sep">·</span>Prácticas 2025</div>
+        <h3 style="font-size:28px">Iglesia de la Magdalena, Sevilla</h3>
+        <p>Réplica digital de alta precisión de un edificio patrimonial a partir de nubes de puntos LiDAR, en TCA Cartografía y Geomática: procesamiento de la nube, modelado 3D en ArcGIS Pro e integración urbana con CityEngine y ArcGIS Urban.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band sea" id="visores"><div class="wrap">
+  <h2>Visores 3D y web</h2>
+  <p class="intro">Búsqueda y rescate en el Parque Nacional del Teide: escenas 3D interactivas en ArcGIS Online. Práctica de SIG Ráster, Universidad de Sevilla.</p>
+  <div class="grid three">
+    <article class="card">
+      <div class="art"><a href="https://www.arcgis.com/home/webscene/viewer.html?webscene=b44f89098f244fb69abcfbb72f12e965" target="_blank" rel="noopener"><img src="img/teide-scene-ruta.jpg" alt="Ruta de rescate en 3D" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></a></div>
+      <div class="txt"><div class="meta">Visor 3D<span class="sep">·</span>ArcGIS Online<span class="sep">·</span>Teide</div><h3>Ruta de rescate en 3D</h3><p>Ruta de menor coste desde el puesto de mando hasta la víctima, calculada sobre una superficie de fricción con pendiente, rugosidad y cobertura del suelo.</p><p><a class="btn" href="https://www.arcgis.com/home/webscene/viewer.html?webscene=b44f89098f244fb69abcfbb72f12e965" target="_blank" rel="noopener">Abrir el visor 3D</a></p></div>
+    </article>
+    <article class="card">
+      <div class="art"><a href="https://arcg.is/1rSXmj2" target="_blank" rel="noopener"><img src="img/teide-scene-nieve.jpg" alt="Escenario A: gran nevada" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></a></div>
+      <div class="txt"><div class="meta">Visor 3D<span class="sep">·</span>ArcGIS Online<span class="sep">·</span>Teide</div><h3>Escenario A: gran nevada</h3><p>La misma operación con nieve y senderos bloqueados: cómo cambian la ruta y el tiempo de llegada en condiciones invernales severas.</p><p><a class="btn" href="https://arcg.is/1rSXmj2" target="_blank" rel="noopener">Abrir el visor 3D</a></p></div>
+    </article>
+    <article class="card">
+      <div class="art"><a href="https://arcg.is/08rH4D0" target="_blank" rel="noopener"><img src="img/teide-scene-lava.jpg" alt="Escenario B: colada de lava" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></a></div>
+      <div class="txt"><div class="meta">Visor 3D<span class="sep">·</span>ArcGIS Online<span class="sep">·</span>Teide</div><h3>Escenario B: colada de lava</h3><p>Reactivación volcánica: la colada se modela como escorrentía y la ruta de rescate se desvía para esquivarla.</p><p><a class="btn" href="https://arcg.is/08rH4D0" target="_blank" rel="noopener">Abrir el visor 3D</a></p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="cartografia"><div class="wrap">
+  <h2>Cartografía</h2>
+  <p class="intro">Una selección de mapas de mis trabajos. Pulsa un mapa para verlo a tamaño completo.</p>
+  <div class="gal">
+      <figure><a href="img/map-areas-influencia.jpg" target="_blank" rel="noopener"><img src="img/map-areas-influencia.jpg" alt="Áreas de influencia de los parques de bomberos por la red viaria"></a><figcaption><b>Áreas de influencia de los parques de bomberos por la red viaria</b><span>Parque Oeste<span class="sep">·</span>QGIS</span></figcaption></figure>
+      <figure><a href="img/map-puentes-cortados.jpg" target="_blank" rel="noopener"><img src="img/map-puentes-cortados.jpg" alt="Tiempo de llegada al oeste con los puentes cortados"></a><figcaption><b>Tiempo de llegada al oeste con los puentes cortados</b><span>Parque Oeste<span class="sep">·</span>QGIS</span></figcaption></figure>
+      <figure><a href="img/map-arbolado-escala.jpg" target="_blank" rel="noopener"><img src="img/map-arbolado-escala.jpg" alt="Calles donde las copas de los árboles bloquean la autoescala, medidas con LiDAR"></a><figcaption><b>Calles donde las copas de los árboles bloquean la autoescala, medidas con LiDAR</b><span>Parque Oeste<span class="sep">·</span>QGIS</span></figcaption></figure>
+      <figure><a href="img/map-pension-tiempo.jpg" target="_blank" rel="noopener"><img src="img/map-pension-tiempo.jpg" alt="Pensión mediana y tiempo a pie al refugio climático, celdas de 250 m"></a><figcaption><b>Pensión mediana y tiempo a pie al refugio climático, celdas de 250 m</b><span>Refugios climáticos<span class="sep">·</span>QGIS</span></figcaption></figure>
+      <figure><a href="img/map-edificios-propuestos.jpg" target="_blank" rel="noopener"><img src="img/map-edificios-propuestos.jpg" alt="Diez edificios públicos propuestos como refugios climáticos"></a><figcaption><b>Diez edificios públicos propuestos como refugios climáticos</b><span>Refugios climáticos<span class="sep">·</span>QGIS</span></figcaption></figure>
+      <figure><a href="img/map-calles-arbolado.jpg" target="_blank" rel="noopener"><img src="img/map-calles-arbolado.jpg" alt="Calles propuestas para arbolado según el paso de población mayor"></a><figcaption><b>Calles propuestas para arbolado según el paso de población mayor</b><span>Refugios climáticos<span class="sep">·</span>QGIS</span></figcaption></figure>
+  </div>
+  <h3 class="subh">Otros trabajos de SIG</h3>
+  <p class="intro">Mapas de asignaturas del grado: teledetección, ordenación del territorio, rescate en montaña y cartografía temática.</p>
+  <div class="gal">
+      <figure><a href="img/map-carbono-enmap.jpg" target="_blank" rel="noopener"><img src="img/map-carbono-enmap.jpg" alt="Carbono total estimado en suelos agrícolas con imágenes hiperespectrales EnMAP"></a><figcaption><b>Carbono total estimado en suelos agrícolas con imágenes hiperespectrales EnMAP</b><span>TIGs, 4.º curso<span class="sep">·</span>Teledetección</span></figcaption></figure>
+      <figure><a href="img/map-clasificacion-sevilla.jpg" target="_blank" rel="noopener"><img src="img/map-clasificacion-sevilla.jpg" alt="Clasificación supervisada de usos del suelo en Sevilla con Sentinel-2"></a><figcaption><b>Clasificación supervisada de usos del suelo en Sevilla con Sentinel-2</b><span>TIGs, 4.º curso<span class="sep">·</span>Teledetección</span></figcaption></figure>
+      <figure><a href="img/map-valle-ambles-usos.jpg" target="_blank" rel="noopener"><img src="img/map-valle-ambles-usos.jpg" alt="Usos del suelo de la Mancomunidad del Valle Amblés (Ávila)"></a><figcaption><b>Usos del suelo de la Mancomunidad del Valle Amblés (Ávila)</b><span>Ordenación del Territorio, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
+      <figure><a href="img/map-valle-ambles-incendio.jpg" target="_blank" rel="noopener"><img src="img/map-valle-ambles-incendio.jpg" alt="Riesgo de incendio en el Valle Amblés"></a><figcaption><b>Riesgo de incendio en el Valle Amblés</b><span>Ordenación del Territorio, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
+      <figure><a href="img/map-sierra-hidalga.jpg" target="_blank" rel="noopener"><img src="img/map-sierra-hidalga.jpg" alt="Propuesta de zonificación de la Sierra de la Hidalga (Ronda)"></a><figcaption><b>Propuesta de zonificación de la Sierra de la Hidalga (Ronda)</b><span>Recursos Naturales, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
+      <figure><a href="img/map-renta-espana.jpg" target="_blank" rel="noopener"><img src="img/map-renta-espana.jpg" alt="Renta media por hogar en España"></a><figcaption><b>Renta media por hogar en España</b><span>Cartografía<span class="sep">·</span>datos del IGN</span></figcaption></figure>
+      <figure><a href="img/map-teide-isocronas.jpg" target="_blank" rel="noopener"><img src="img/map-teide-isocronas.jpg" alt="Rescate en el Teide: isócronas de búsqueda desde el puesto de mando"></a><figcaption><b>Rescate en el Teide: isócronas de búsqueda desde el puesto de mando</b><span>SIG Ráster, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
+      <figure><a href="img/map-teide-radio.jpg" target="_blank" rel="noopener"><img src="img/map-teide-radio.jpg" alt="Rescate en el Teide: cobertura de radio y zonas de sombra"></a><figcaption><b>Rescate en el Teide: cobertura de radio y zonas de sombra</b><span>SIG Ráster, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
+      <figure><a href="img/map-teide-pendientes.jpg" target="_blank" rel="noopener"><img src="img/map-teide-pendientes.jpg" alt="Pendientes del Parque Nacional del Teide a partir del MDT de 5 m"></a><figcaption><b>Pendientes del Parque Nacional del Teide a partir del MDT de 5 m</b><span>SIG Ráster, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
+      <figure><a href="img/map-incendio-huelva.jpg" target="_blank" rel="noopener"><img src="img/map-incendio-huelva.jpg" alt="Delimitación de la cicatriz de un incendio en la costa de Huelva"></a><figcaption><b>Delimitación de la cicatriz de un incendio en la costa de Huelva</b><span>TIGs, 4.º curso<span class="sep">·</span>Teledetección</span></figcaption></figure>
+      <figure><a href="img/map-comarcas-malaga.jpg" target="_blank" rel="noopener"><img src="img/map-comarcas-malaga.jpg" alt="Comarcalización institucional de la provincia de Málaga"></a><figcaption><b>Comarcalización institucional de la provincia de Málaga</b><span>Informática aplicada, 4.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
+      <figure><a href="img/map-turismo-top40.jpg" target="_blank" rel="noopener"><img src="img/map-turismo-top40.jpg" alt="Los 40 primeros destinos del mundo por llegadas de turistas internacionales (2025)"></a><figcaption><b>Los 40 primeros destinos del mundo por llegadas de turistas internacionales (2025)</b><span>Geografía del Turismo, 4.º curso<span class="sep">·</span>Cartografía temática</span></figcaption></figure>
+  </div>
+  <h3 class="subh">Memorias completas</h3>
+  <p class="intro">Los trabajos de los que salen estos mapas, en PDF.</p>
+  <ul class="docs">
+    <li><b>Análisis territorial de la comarca de El Condado (Jaén)</b><span>Geografía de Andalucía, 2025-26</span><a href="https://drive.google.com/file/d/1Jag7yoVstWvXzQ1OYSj117rJIDG9BaqS/view" target="_blank" rel="noopener">Abrir PDF</a></li>
+    <li><b>Plan de Ordenación del Territorio de la Mancomunidad del Valle Amblés</b><span>Ordenación del Territorio a distintas escalas, 2025-26</span><a href="https://drive.google.com/file/d/14vupCl_V8Wzyp4xVgQ4Vwc5cPgiY5bS8/view" target="_blank" rel="noopener">Abrir PDF</a></li>
+    <li><b>Propuesta de bases de ordenación territorial del Valle Amblés</b><span>Ordenación del Territorio a distintas escalas, 2025-26</span><a href="https://drive.google.com/file/d/1lX1qVdCJ8_kGPTRXJbx4vC1taZQ-Yau5/view" target="_blank" rel="noopener">Abrir PDF</a></li>
+    <li><b>Memoria de la Sierra de la Hidalga (Ronda)</b><span>Recursos Naturales, 3.º curso</span><a href="https://drive.google.com/file/d/1fK-Np4k-s0kM8EIv2dl2S-89usNtRTG7/view" target="_blank" rel="noopener">Abrir PDF</a></li>
+  </ul>
+</div></section>
+
+<section class="band sea" id="desarrollo"><div class="wrap">
+  <h2>En desarrollo</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="art"><svg id="race" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema: la ambulancia recorre las calles mientras el dron vuela en línea recta hasta la misma parada cardiaca"></svg></div>
+      <div class="txt">
+        <div class="meta"><span class="wip">En desarrollo</span> Emergencias<span class="sep">·</span>Drones<span class="sep">·</span>Gemelo digital</div>
+        <h3>Desfibriladores que vuelan</h3>
+        <p>¿Cuántas vidas salvaría en Sevilla una red de drones con desfibrilador? Comparo la isócrona de la ambulancia por la red de calles con la del dron en línea recta, esquivando edificios del LiDAR y zonas restringidas, y lo traduzco en vidas al año por sección censal.</p>
+        <p class="need"><b>Hipótesis:</b> 4 o 5 bases en parques de bomberos dejan el desfibrilador a menos de 4 minutos para más del 80 % de la población. Escenarios: día normal, Madrugá y puentes cortados. Incluirá un visor 3D de la carrera dron frente a ambulancia.</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Trazado esquemático de un circuito de carreras sobre una cuadrícula">
+        <rect width="640" height="360" fill="url(#g2)"/>
+        <path d="M140 250C100 250 90 200 120 175L230 95C260 72 300 80 315 110L340 160C350 180 375 185 395 170L470 110C505 85 555 100 560 145L565 210C568 250 540 275 500 275H140Z" fill="none" stroke="var(--ink)" stroke-width="18" stroke-linejoin="round" stroke-opacity=".85"/>
+        <path d="M140 250C100 250 90 200 120 175L230 95C260 72 300 80 315 110L340 160C350 180 375 185 395 170L470 110C505 85 555 100 560 145L565 210C568 250 540 275 500 275H140Z" fill="none" stroke="var(--land)" stroke-width="2" stroke-dasharray="12 10"/>
+        <path d="M300 266v18" stroke="var(--mag)" stroke-width="6"/>
+        <circle cx="560" cy="145" r="9" fill="var(--mag)" stroke="var(--land)" stroke-width="3"/>
+      </svg></div>
+      <div class="txt"><div class="meta"><span class="wip">En preparación</span> Gemelo digital<span class="sep">·</span>Deporte y eventos</div><h3>Gemelo digital de un circuito de Fórmula 1</h3><p>Modelo 3D de un circuito y su entorno, en fase de planteamiento.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="formacion"><div class="wrap two">
+  <div>
+    <h2>Formación</h2>
+    <div class="tl">
+      <div><div class="when">2023 – 2027 (previsto)</div><h3>Grado en Geografía y Gestión del Territorio</h3><p>Universidad de Sevilla</p></div>
+      <div><div class="when">Microcredenciales universitarias</div><ul>
+        <li>Big data, inteligencia artificial y SIG para la planificación territorial</li>
+        <li>Del análisis espacial al gemelo digital de la realidad</li>
+        <li>Utilización de ArcGIS Online en las aulas de secundaria</li></ul></div>
+    </div>
+  </div>
+  <div>
+    <h2>Certificaciones</h2>
+    <div class="tl">
+      <div><div class="when">Esri<span class="sep">·</span>cursos MOOC</div><ul><li>Spatial Data Science</li><li>Cartography</li><li>Going Places with Spatial Analysis</li><li>GIS for Climate Action</li><li>Make an Impact with Modern Geo Apps</li><li>ArcGIS Pro Basics</li></ul></div>
+      <div><div class="when">Grupo TIC GIS</div><ul><li>ArcGIS Pro Avanzado</li><li>QGIS Avanzado</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sea" id="herramientas"><div class="wrap">
+  <h2>Herramientas y conocimientos</h2>
+  <div class="skills">
+    <div class="sk"><h3><svg viewBox="0 0 26 26"><path d="M2 20c4-6 7-6 11-2s7 3 11-3" fill="none" stroke="var(--brown)" stroke-width="2.5"/><path d="M2 12c4-5 7-5 11-1s7 2 11-3" fill="none" stroke="var(--brown)" stroke-width="1.5"/></svg>Software SIG</h3><ul><li>QGIS <em>Avanzado</em></li><li>ArcGIS Pro <em>Avanzado</em></li><li>ArcGIS Online</li><li>ArcGIS 10.x</li><li>GRASS GIS</li></ul></div>
+    <div class="sk"><h3><svg viewBox="0 0 26 26"><path d="M3 19l10-6 10 6-10 6z" fill="var(--sea)" stroke="var(--ink)" stroke-width="1.5"/><path d="M7 17V8l6-4 6 4v9l-6 4z" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/></svg>3D y gemelos digitales</h3><ul><li>Nubes de puntos LiDAR (PNOA)</li><li>Sombras y alturas desde LiDAR</li><li>ArcGIS CityEngine</li><li>ArcGIS Urban</li><li>Modelado de patrimonio</li></ul></div>
+    <div class="sk"><h3><svg viewBox="0 0 26 26"><circle cx="6" cy="18" r="3" fill="var(--mag)"/><circle cx="13" cy="9" r="3" fill="var(--mag)"/><circle cx="20" cy="15" r="3" fill="var(--mag)"/><path d="M6 18L13 9l7 6" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>Datos y visualización</h3><ul><li>Análisis de redes e isócronas</li><li>Localización-asignación</li><li>Spatial Data Science</li><li>Big data e IA aplicados al territorio</li><li>Cartografía digital</li></ul></div>
+    <div class="sk"><h3><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M3 13h20M13 3c-5 6-5 14 0 20M13 3c5 6 5 14 0 20" fill="none" stroke="var(--ink)" stroke-width="1.2"/></svg>Idiomas</h3><ul><li>Español <em>Nativo</em></li><li>Inglés <em>B1</em></li></ul><p class="need" style="font-size:14px;color:var(--soft);margin-top:10px">Preparando una certificación oficial de nivel superior.</p></div>
+    <div class="sk"><h3><svg viewBox="0 0 26 26"><path d="M8 7l-5 6 5 6M18 7l5 6-5 6" fill="none" stroke="var(--mag)" stroke-width="2"/></svg>Programación</h3><ul><li>Python y PyQGIS</li><li>GDAL y NumPy</li><li>Automatización de geoprocesos</li></ul></div>
+    <div class="sk"><h3><svg viewBox="0 0 26 26"><circle cx="9" cy="10" r="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/><circle cx="18" cy="10" r="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M2 23c1-5 4-7 7-7s6 2 7 7M11 23c1-5 4-7 7-7s6 2 7 7" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>Competencias</h3><ul><li>Trabajo en equipo</li><li>Capacidad de adaptación</li><li>Análisis geográfico riguroso</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contacto"><div class="wrap two">
+  <div>
+    <h2>Hablemos de ciudades digitales</h2>
+    <p>Abierta a prácticas y primeras oportunidades en SIG, Smart City y gemelos digitales.</p>
+  </div>
+  <div>
+    <dl class="facts" style="border-color:#ffffff33"><dt>Correo</dt><dd>laurapinzon2005@gmail.com</dd><dt>Ubicación</dt><dd>Sevilla, España</dd></dl>
+    <div class="btns"><a class="btn main" href="mailto:laurapinzon2005@gmail.com">Enviar un correo</a><a class="btn" href="https://drive.google.com/file/d/1qXB8x4YQxdQZwM9Bpv4leD1LNZyNrjsJ/view" target="_blank" rel="noopener">Descargar CV</a><a class="btn" href="#proyectos">Ver proyectos</a></div>
+    <small>© 2026 Laura Pinzón Peña<span class="sep">·</span>Portfolio de Geografía, SIG y gemelos digitales</small>
+  </div>
+</div></footer>
+
+<script>
+{
+  let seed = 20251;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+
+  /* antique-style plan of Seville drawn in SVG: walled city, Triana, the river and a wind rose */
+  const om = document.getElementById('oldmap');
+  if (om) {
+    let q = 7;
+    const rr = () => (q = q * 16807 % 2147483647) / 2147483647;
+    const P = '#3b2a1a', PAPER = '#efe4c9', BLOCK = '#d8c49c';
+    const wall = [[760,170],[880,130],[1010,150],[1110,210],[1170,320],[1180,440],[1130,560],[1030,640],[900,670],[790,640],[710,560],[680,450],[690,330],[720,240]];
+    const wallD = 'M' + wall.map(p => p.join(' ')).join('L') + 'Z';
+    const triD = 'M300 330C360 300 450 310 500 350S530 470 500 520 380 560 320 520 250 380 300 330Z';
+    const river = 'M620 -90C560 120 650 220 610 330S540 470 590 560 700 700 660 980';
+    let o = `<defs>
+      <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .1 0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="${PAPER}" stop-opacity="0"/><stop offset="1" stop-color="#b89a68" stop-opacity=".55"/></radialGradient>
+      <clipPath id="cw"><path d="${wallD}"/></clipPath><clipPath id="ct"><path d="${triD}"/></clipPath>
+      <pattern id="field" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 7h14" stroke="${P}" stroke-opacity=".22" stroke-width=".8"/></pattern>
+      <pattern id="field2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><path d="M0 5h10" stroke="${P}" stroke-opacity=".18" stroke-width=".7"/></pattern>
+    </defs>`;
+    o += `<rect width="1400" height="800" fill="${PAPER}"/><rect width="1400" height="800" fill="${PAPER}" filter="url(#paper)"/>`;
+    o += '<g transform="translate(250 40) scale(.86)">';
+    /* field parcels */
+    for (let i = 0; i < 26; i++) {
+      const x = rr() * 1400, y = rr() * 800, w = 60 + rr() * 140, h = 40 + rr() * 110;
+      o += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" transform="rotate(${(rr() * 30 - 15).toFixed(1)} ${x.toFixed(0)} ${y.toFixed(0)})" fill="url(#${i % 2 ? 'field' : 'field2'})" stroke="${P}" stroke-opacity=".25" stroke-width=".8"/>`;
+    }
+    /* roads leaving the gates */
+    [['M760 170','C700 80 640 40 620 -20'],['M1110 210','C1200 150 1300 120 1420 110'],['M1180 440','C1260 450 1340 470 1420 480'],['M1030 640','C1080 710 1120 760 1150 820'],['M790 640','C760 700 720 760 700 820'],['M300 330','C240 280 150 250 -20 240'],['M320 520','C260 600 180 680 120 820']].forEach(([a,b]) => { o += `<path d="${a}${b}" fill="none" stroke="${P}" stroke-opacity=".55" stroke-width="5"/><path d="${a}${b}" fill="none" stroke="${PAPER}" stroke-width="3"/>`; });
+    /* trees */
+    for (let i = 0; i < 260; i++) {
+      const x = rr() * 1600 - 200, y = rr() * 800;
+      if (Math.hypot(x - 930, (y - 400) * 1.1) < 330 || Math.hypot(x - 400, y - 420) < 150 || Math.abs(x - (600 + 40 * Math.sin(y / 120))) < 90) continue;
+      const r = 2.5 + rr() * 2.5;
+      o += `<circle cx="${(x + r * .5).toFixed(0)}" cy="${(y + r * .6).toFixed(0)}" r="${r.toFixed(1)}" fill="${P}" fill-opacity=".25"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#cdbf8f" stroke="${P}" stroke-width=".8"/>`;
+    }
+    /* river with bank hachures */
+    o += `<path d="${river}" fill="none" stroke="${P}" stroke-width="96" stroke-opacity=".9"/><path d="${river}" fill="none" stroke="#c9d3c4" stroke-width="92"/>`;
+    for (let k = 1; k <= 5; k++) o += `<path d="${river}" fill="none" stroke="${P}" stroke-opacity="${(.32 - k * .05).toFixed(2)}" stroke-width=".8" transform="translate(${-48 + k * 7} 0)"/><path d="${river}" fill="none" stroke="${P}" stroke-opacity="${(.32 - k * .05).toFixed(2)}" stroke-width=".8" transform="translate(${48 - k * 7} 0)"/>`;
+    o += `<path id="rv" d="M640 60C600 160 660 240 630 330" fill="none"/><text font-size="22" font-style="italic" fill="${P}" letter-spacing="3"><textPath href="#rv">Guadalquivir</textPath></text>`;
+    /* boat bridge */
+    for (let i = 0; i < 9; i++) o += `<rect x="${548 + i * 12}" y="414" width="9" height="22" rx="3" fill="${BLOCK}" stroke="${P}" stroke-width=".9"/>`;
+    o += `<path d="M540 425H662" stroke="${P}" stroke-width="2"/>`;
+    /* city blocks clipped to the wall and to Triana */
+    const blocks = (x0, y0, x1, y1, ang, cell) => {
+      let b = `<g transform="rotate(${ang} ${(x0 + x1) / 2} ${(y0 + y1) / 2})">`;
+      for (let y = y0; y < y1; y += cell) for (let x = x0; x < x1; x += cell * 1.3) {
+        if (rr() < .08) continue;
+        const j = () => (rr() - .5) * cell * .25, w = cell * 1.3 - 8, h = cell - 8;
+        b += `<path d="M${(x + j()).toFixed(0)} ${(y + j()).toFixed(0)}L${(x + w + j()).toFixed(0)} ${(y + j()).toFixed(0)}L${(x + w + j()).toFixed(0)} ${(y + h + j()).toFixed(0)}L${(x + j()).toFixed(0)} ${(y + h + j()).toFixed(0)}Z" fill="${BLOCK}" stroke="${P}" stroke-width=".9"/>`;
+      }
+      return b + '</g>';
+    };
+    o += `<g clip-path="url(#cw)">${blocks(640, 80, 1240, 720, 14, 34)}${blocks(860, 300, 1220, 720, -22, 30)}</g>`;
+    o += `<g clip-path="url(#ct)">${blocks(240, 280, 560, 580, 8, 26)}</g>`;
+    /* cathedral and Giralda */
+    o += `<path d="M880 520h110v-60h40v60h20v40h-20v50h-40v-50H880Z" fill="${P}" fill-opacity=".28" stroke="${P}" stroke-width="1.6"/><rect x="1030" y="455" width="18" height="18" fill="${P}"/>`;
+    /* wall with towers */
+    o += `<path d="${wallD}" fill="none" stroke="${P}" stroke-width="5"/>`;
+    for (let i = 0; i < wall.length; i++) { const [ax, ay] = wall[i], [bx, by] = wall[(i + 1) % wall.length]; for (let t = 0; t < 1; t += .34) o += `<rect x="${(ax + (bx - ax) * t - 5).toFixed(0)}" y="${(ay + (by - ay) * t - 5).toFixed(0)}" width="10" height="10" fill="${PAPER}" stroke="${P}" stroke-width="1.6"/>`; }
+    o += `<text x="1000" y="250" font-size="40" font-style="italic" fill="${P}" letter-spacing="6" style="paint-order:stroke;stroke:${PAPER};stroke-width:6px">Sevilla</text><text x="420" y="605" font-size="26" font-style="italic" fill="${P}" letter-spacing="4" style="paint-order:stroke;stroke:${PAPER};stroke-width:5px">Triana</text>`;
+    o += '</g>';
+    /* wind rose */
+    const cx = 1270, cy = 170;
+    o += `<g transform="translate(${cx} ${cy})"><circle r="78" fill="none" stroke="${P}" stroke-width="1"/><circle r="70" fill="none" stroke="${P}" stroke-width=".6"/>`;
+    for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16; o += `<path d="M${(70 * Math.cos(a)).toFixed(1)} ${(70 * Math.sin(a)).toFixed(1)}L${(78 * Math.cos(a)).toFixed(1)} ${(78 * Math.sin(a)).toFixed(1)}" stroke="${P}" stroke-width=".8"/>`; }
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, L = i % 2 ? 42 : 66, s2 = 9; const tx = L * Math.cos(a), ty = L * Math.sin(a), lx = s2 * Math.cos(a - Math.PI / 2), ly = s2 * Math.sin(a - Math.PI / 2);
+      o += `<path d="M0 0L${lx.toFixed(1)} ${ly.toFixed(1)}L${tx.toFixed(1)} ${ty.toFixed(1)}Z" fill="${P}"/><path d="M0 0L${(-lx).toFixed(1)} ${(-ly).toFixed(1)}L${tx.toFixed(1)} ${ty.toFixed(1)}Z" fill="${PAPER}" stroke="${P}" stroke-width=".8"/>`; }
+    o += `<text y="-88" text-anchor="middle" font-size="22" fill="${P}">N</text></g>`;
+    /* graduated neatline */
+    o += `<rect width="1400" height="800" fill="url(#vig)"/><rect x="12" y="12" width="1376" height="776" fill="none" stroke="${P}" stroke-width="1.2"/><rect x="20" y="20" width="1360" height="760" fill="none" stroke="${P}" stroke-width="1.2"/>`;
+    for (let x = 20, k = 0; x < 1380; x += 40, k++) if (k % 2) o += `<rect x="${x}" y="12" width="40" height="8" fill="${P}"/><rect x="${x}" y="780" width="40" height="8" fill="${P}"/>`;
+    for (let y = 20, k = 0; y < 780; y += 40, k++) if (k % 2) o += `<rect x="12" y="${y}" width="8" height="40" fill="${P}"/><rect x="1380" y="${y}" width="8" height="40" fill="${P}"/>`;
+    om.innerHTML = o;
+  }
+  /* LiDAR point cloud of a church: nave, tower and dome */
+  const cloud = document.getElementById('cloud');
+  const shapes = [
+    [150, 210, 330, 300, 900], /* nave x1,y1,x2,y2,count */
+    [360, 70, 420, 300, 520],  /* tower */
+    [430, 230, 540, 300, 300], /* chapel */
+  ];
+  let pts = '';
+  const dot = (x, y) => {
+    const t = Math.max(0, Math.min(1, (300 - y) / 240));
+    pts += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1 + rnd() * .9).toFixed(2)}" fill="${t > .55 ? 'var(--mag)' : t > .25 ? 'var(--brown)' : 'var(--ink)'}" fill-opacity="${(.45 + rnd() * .5).toFixed(2)}"/>`;
+  };
+  for (const [x1, y1, x2, y2, n] of shapes) for (let i = 0; i < n; i++) {
+    const edge = rnd() < .55;
+    let x = x1 + rnd() * (x2 - x1), y = y1 + rnd() * (y2 - y1);
+    if (edge) { if (rnd() < .5) x = rnd() < .5 ? x1 : x2; else y = rnd() < .5 ? y1 : y2; x += (rnd() - .5) * 3; y += (rnd() - .5) * 3; }
+    dot(x, y);
+  }
+  for (let i = 0; i < 260; i++) { const a = rnd() * Math.PI, r = 55 * Math.sqrt(rnd() < .6 ? 1 : rnd()); dot(240 + r * Math.cos(a), 210 - r * Math.sin(a) * .8); }
+  for (let i = 0; i < 160; i++) { const t = rnd(), fill = rnd() < .4; dot(360 + t * 60, 70 - (1 - Math.abs(t * 2 - 1)) * 55 * (fill ? rnd() : 1)); }
+  for (let i = 0; i < 300; i++) dot(rnd() * 640, 300 + rnd() * 6);
+  cloud.innerHTML = '<rect width="640" height="360" fill="url(#g)"/>' + pts + '<text x="24" y="340" font-size="15" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--sea);stroke-width:4px">Nube de puntos LiDAR (vista ilustrativa)</text>';
+  cloud.insertAdjacentHTML('afterbegin', '<defs><pattern id="g2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--ink)" stroke-opacity=".08"/></pattern></defs>');
+  cloud.querySelector('rect').setAttribute('fill', 'url(#g2)');
+
+
+  /* drone vs ambulance sketch */
+  const race = document.getElementById('race');
+  let r = '<rect width="640" height="360" fill="url(#g2)"/>';
+  r += '<path d="M250 -10C230 80 290 140 260 220S250 330 280 380" fill="none" stroke="color-mix(in srgb,var(--sea) 40%,var(--ink))" stroke-opacity=".35" stroke-width="26"/>';
+  for (let i = 0; i < 14; i++) r += `<path d="M${i * 50} 0V360M0 ${i * 30}H640" stroke="var(--ink)" stroke-opacity=".07"/>`;
+  r += '<path d="M540 290H470V230H400V170H330V200H250V120H170V90H110" fill="none" stroke="var(--brown)" stroke-width="5" stroke-linejoin="round"/>';
+  r += '<path d="M150 260L110 90" fill="none" stroke="var(--mag)" stroke-width="4" stroke-dasharray="10 7"/>';
+  r += '<rect x="528" y="278" width="24" height="24" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/><path d="M540 283v14M533 290h14" stroke="var(--brown)" stroke-width="3"/>';
+  r += '<circle cx="150" cy="260" r="11" fill="var(--land)" stroke="var(--mag)" stroke-width="3"/><circle cx="110" cy="90" r="9" fill="var(--mag)" stroke="var(--land)" stroke-width="3"/>';
+  const lab = (x, y, t, a) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="15" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--sea);stroke-width:4px">${t}</text>`;
+  r += lab(560, 328, 'Ambulancia por calles', 'end') + lab(168, 285, 'Dron en línea recta', 'start') + lab(126, 72, 'Parada cardiaca', 'start');
+  race.innerHTML = r;
+
+  /* language switch: Spanish is the source, English swaps text nodes and labels */
+  const EN = {"Perfil": "Profile", "Experiencia": "Experience", "Proyectos": "Projects", "Cartografía": "Cartography", "Formación": "Education", "Herramientas": "Skills", "Contacto": "Contact", "6°02′ O": "6°02′ W", "6°01′ O": "6°01′ W", "6°00′ O": "6°00′ W", "5°59′ O": "5°59′ W", "5°58′ O": "5°58′ W", "5°57′ O": "5°57′ W", "Geógrafa en formación": "Geography student", "Análisis espacial y gemelos digitales": "Spatial analysis and digital twins", "Analizo el territorio con SIG y construyo gemelos digitales de la ciudad, de la nube de puntos LiDAR al modelo 3D que ayuda a planificarla.": "I analyse places with GIS and build digital twins of the city, from the LiDAR point cloud to the 3D model that helps plan it.", "Base": "Based in", "Sevilla, España": "Seville, Spain", "Estudios": "Studies", "Grado en Geografía y Gestión del Territorio, Universidad de Sevilla": "BSc in Geography and Land Management, University of Seville", "Enfoque": "Focus", "Smart City, gemelos digitales, SIG": "Smart City, digital twins, GIS", "Ver proyectos": "View projects", "Contactar": "Get in touch", "Plano de Sevilla, 1884. Cuerpo de E. M. del Ejército, Depósito de la Guerra.": "Plan of Seville, 1884. Spanish Army General Staff, Depósito de la Guerra.", "Plano de Sevilla de 1884, levantado por el Cuerpo de Estado Mayor del Ejército": "1884 plan of Seville, surveyed by the Spanish Army General Staff", "Plano de estilo antiguo de Sevilla con la ciudad amurallada, Triana, el Guadalquivir y una rosa de los vientos": "Antique-style plan of Seville with the walled city, Triana, the Guadalquivir and a wind rose", "De la cartografía a la ciudad digital": "From cartography to the digital city", "Estudiante de Geografía y Gestión del Territorio en la Universidad de Sevilla, especializada en Tecnologías de la Información Geográfica y gemelos digitales.": "Geography and Land Management student at the University of Seville, specialising in geographic information technologies and digital twins.", "Trabajo con QGIS y ArcGIS Pro a nivel avanzado, proceso nubes de puntos LiDAR y construyo modelos 3D urbanos con ArcGIS Urban y CityEngine. Mis proyectos responden a preguntas reales de la ciudad, de los tiempos de emergencia a la turistificación de un barrio, y terminan en propuestas medibles. Quiero aportar ese análisis a equipos de Smart City, planificación urbana y geomática.": "I work with QGIS and ArcGIS Pro at an advanced level, process LiDAR point clouds and build 3D city models with ArcGIS Urban and CityEngine. My projects answer real questions about the city, from emergency response times to the touristification of a neighbourhood, and end in measurable proposals. I want to bring that analysis to Smart City, urban planning and geomatics teams.", "Análisis espacial": "Spatial analysis", "Geoprocesos, cartografía digital y ciencia de datos espaciales con QGIS y ArcGIS Pro.": "Geoprocessing, digital cartography and spatial data science with QGIS and ArcGIS Pro.", "Gemelos digitales": "Digital twins", "Modelado 3D desde nubes de puntos LiDAR y entornos urbanos en ArcGIS CityEngine y ArcGIS Urban.": "3D modelling from LiDAR point clouds and urban scenes in ArcGIS CityEngine and ArcGIS Urban.", "Big data e inteligencia artificial aplicados a la planificación territorial y urbana.": "Big data and artificial intelligence applied to regional and urban planning.", "Nov 2026 – May 2027": "Nov 2026 – May 2027", "En curso": "Ongoing", "Prácticas en SIG": "GIS intern", "Colegio Oficial de Ingenieros Industriales de Andalucía Occidental": "Official Association of Industrial Engineers of Western Andalusia", "PGOU": "Local land-use plan (PGOU)", "Planeamiento urbanístico": "Urban planning", "Suelo industrial": "Industrial land", "Visor web": "Web map viewer", "Trabajo con el planeamiento urbanístico (PGOU) para identificar y clasificar el suelo industrial.": "Working with municipal land-use plans (PGOU) to identify and classify industrial land.", "Edición y mantenimiento de la información geográfica en QGIS.": "Editing and maintaining the geographic data in QGIS.", "Oct 2025 – Dic 2025": "Oct 2025 – Dec 2025", "Analista de gemelos digitales (prácticas)": "Digital twin analyst (intern)", "Patrimonio": "Heritage", "Proyecto de gemelo digital:": "Digital twin project:", "modelado 3D de alta precisión de la Iglesia de la Magdalena (Sevilla) mediante el procesamiento de nubes de puntos LiDAR.": "high-precision 3D model of the Church of La Magdalena (Seville) built by processing LiDAR point clouds.", "Generación de entornos urbanos inteligentes y visualización avanzada con ArcGIS CityEngine y ArcGIS Urban.": "Smart urban scenes and advanced visualisation with ArcGIS CityEngine and ArcGIS Urban.", "Gestión y análisis de geodatos complejos en ArcGIS Pro para crear réplicas digitales funcionales aplicadas al patrimonio arquitectónico.": "Managing and analysing complex geodata in ArcGIS Pro to create working digital replicas of architectural heritage.", "Proyectos destacados": "Featured projects", "Capturas del gemelo en ArcGIS Pro": "Screenshots of the twin in ArcGIS Pro", "Trabajo de Fin de Grado": "Bachelor's thesis", "Defensa en junio de 2027": "Defence in June 2027", "Gemelo digital de Triana: turistificación entre 2008 y 2026": "A digital twin of Triana: touristification from 2008 to 2026", "Un gemelo digital del barrio de Triana para medir cómo el turismo ha transformado su vivienda y su comercio. Cada edificio está dividido en plantas con su uso, y el modelo se alimenta de tres bases: comercio, vivienda turística y alojamiento reglado.": "A digital twin of Seville's Triana neighbourhood that measures how tourism has transformed its housing and retail. Every building is split into floors with their use, and the model draws on three databases: retail, short-term rentals and registered tourist accommodation.", "Edificios LOD2 con techos de LiDAR": "LOD2 buildings with LiDAR roofs", "7.505": "7,505", "Plantas con su uso": "Floors with their use", "40.071": "40,071", "Años de comercio inventariados": "Years of retail surveyed", "Hecho": "Done", "Modelo 3D en LOD1, LOD2 y LOD3 (19 hitos), mobiliario, puentes y 95 paradas de bus y Sevici con su estado cada 10 minutos": "3D model in LOD1, LOD2 and LOD3 (19 landmarks), street furniture, bridges and 95 bus and bike-share stops with their status every 10 minutes", "Alojamiento turístico por planta desde el Registro de Turismo de Andalucía y el Catastro": "Tourist accommodation by floor from the Andalusian Tourism Register and the Cadastre", "Cubo espacio-temporal de vivienda turística 2016-2025 en hexágonos de 50 m: un núcleo persistente en el frente fluvial": "Space-time cube of short-term rentals 2016-2025 in 50 m hexagons: a persistent hot spot on the riverfront", "En marcha": "In progress", "Inventario de comercio de campo 2008-2026 con Street View": "Retail field inventory 2008-2026 with Street View", "Modelo de flujos de turistas con Network Analyst, validado con conteos": "Tourist flow model with Network Analyst, validated with counts", "Escenario a 2030: gemelo predictivo": "2030 scenario: a predictive twin", "Facultad de Geografía e Historia, Universidad de Sevilla. Tutores: Arsenio Villar Lama y Andrea Ruiz Romera. Incluye datos de reseñas y sentimiento cedidos por CONTURSA (Data Appeal).": "Faculty of Geography and History, University of Seville. Supervisors: Arsenio Villar Lama and Andrea Ruiz Romera. Includes review and sentiment data provided by CONTURSA (Data Appeal).", "Áreas de influencia": "Service areas", "Emergencias": "Emergency services", "El Parque de Bomberos Oeste y el alcance real de la autoescala": "A new west fire station and the real reach of the aerial ladder", "Sevilla tiene cuatro parques de bomberos y ninguno al oeste del río. Diagnostiqué la situación ex ante con áreas de influencia, umbrales y alcances, y evalué un nuevo Parque Oeste en el solar de Los Gordales. Con la nube de puntos LiDAR comprobé, edificio por edificio, si la autoescala llega a la última planta.": "Seville has four fire stations and none west of the river. I assessed the current situation with service areas, thresholds and ranges, and evaluated a new west station on the Los Gordales site. Using the LiDAR point cloud I checked, building by building, whether the aerial ladder reaches the top floor.", "Tiempo medio a Triana y Los Remedios": "Mean response time to Triana and Los Remedios", "6,6 → 4,1 min": "6.6 → 4.1 min", "Vecinos del oeste a 6 min o menos": "West-side residents within 6 min", "99,3 %": "99.3%", "Personas en edificios altos sin posición útil de escala": "People in tall buildings with no usable ladder position", "30.275": "30,275", "Práctica de SIGs Aplicados al Análisis Socioeconómico, Universidad de Sevilla. Profesores: J. G. Moreno Navarro y Gustavo A. Contreras Cabrera.": "Coursework for Applied GIS for Socioeconomic Analysis, University of Seville. Lecturers: J. G. Moreno Navarro and Gustavo A. Contreras Cabrera.", "Análisis de redes": "Network analysis", "Catastro": "Cadastre", "Accesibilidad": "Accessibility", "Clima urbano": "Urban climate", "Equidad": "Equity", "Isócronas térmicas: refugios climáticos y población mayor": "Thermal isochrones: cooling centres and older residents", "¿Qué parte de la población de 65 años o más llega a pie a un refugio climático abierto en 10 minutos, hora a hora en un día de julio? Recorrí la red peatonal real desde 110.974 portales y penalicé cada tramo de calle según la sombra calculada con LiDAR.": "What share of people aged 65+ can walk to an open cooling centre within 10 minutes, hour by hour on a July day? I routed over the real pedestrian network from 110,974 building entrances and penalised each street segment by its LiDAR-derived shade.", "Cobertura a las 17:00, hoy": "Coverage at 5 pm today", "1,1 %": "1.1%", "Pensión más baja frente a la más alta": "Lowest vs highest pension quintile", "0,8 % / 6,0 %": "0.8% / 6.0%", "Abriendo 10 edificios públicos": "Opening 10 public buildings", "19,4 %": "19.4%", "Sombras con LiDAR": "LiDAR shade modelling", "Nube de puntos LiDAR (vista ilustrativa)": "LiDAR point cloud (illustration)", "Gemelo digital": "Digital twin", "Prácticas 2025": "Internship 2025", "Iglesia de la Magdalena, Sevilla": "Church of La Magdalena, Seville", "Réplica digital de alta precisión de un edificio patrimonial a partir de nubes de puntos LiDAR, en TCA Cartografía y Geomática: procesamiento de la nube, modelado 3D en ArcGIS Pro e integración urbana con CityEngine y ArcGIS Urban.": "High-precision digital replica of a heritage building from LiDAR point clouds, at TCA Cartografía y Geomática: point cloud processing, 3D modelling in ArcGIS Pro and urban integration with CityEngine and ArcGIS Urban.", "Una selección de mapas de mis trabajos. Pulsa un mapa para verlo a tamaño completo.": "A selection of maps from my work. Click a map to see it full size.", "Áreas de influencia de los parques de bomberos por la red viaria": "Fire station service areas over the road network", "Tiempo de llegada al oeste con los puentes cortados": "Response time to the west side with the bridges closed", "Calles donde las copas de los árboles bloquean la autoescala, medidas con LiDAR": "Streets where tree canopies block the aerial ladder, measured with LiDAR", "Pensión mediana y tiempo a pie al refugio climático, celdas de 250 m": "Median pension and walking time to a cooling centre, 250 m cells", "Refugios climáticos": "Cooling centres", "Parque Oeste": "West fire station", "Diez edificios públicos propuestos como refugios climáticos": "Ten public buildings proposed as cooling centres", "Calles propuestas para arbolado según el paso de población mayor": "Streets proposed for tree planting by older pedestrians' routes", "En desarrollo": "In development", "Ambulancia por calles": "Ambulance by road", "Dron en línea recta": "Drone in a straight line", "Parada cardiaca": "Cardiac arrest", "Desfibriladores que vuelan": "Flying defibrillators", "¿Cuántas vidas salvaría en Sevilla una red de drones con desfibrilador? Comparo la isócrona de la ambulancia por la red de calles con la del dron en línea recta, esquivando edificios del LiDAR y zonas restringidas, y lo traduzco en vidas al año por sección censal.": "How many lives could a network of defibrillator drones save in Seville? I compare the ambulance's isochrone over the street network with the drone's straight-line flight, avoiding LiDAR buildings and restricted airspace, and convert the time saved into lives per year by census tract.", "Hipótesis:": "Hypothesis:", "4 o 5 bases en parques de bomberos dejan el desfibrilador a menos de 4 minutos para más del 80 % de la población. Escenarios: día normal, Madrugá y puentes cortados. Incluirá un visor 3D de la carrera dron frente a ambulancia.": "4 or 5 bases at fire stations put a defibrillator within 4 minutes of over 80% of the population. Scenarios: a normal day, Holy Week's Madrugá and closed bridges. It will include a 3D viewer of the drone-versus-ambulance race.", "En preparación": "Planned", "Deporte y eventos": "Sport and events", "Gemelo digital de un circuito de Fórmula 1": "Digital twin of a Formula 1 circuit", "Modelo 3D de un circuito y su entorno, en fase de planteamiento.": "3D model of a circuit and its surroundings, at the planning stage.", "Grado en Geografía y Gestión del Territorio": "BSc in Geography and Land Management", "Universidad de Sevilla": "University of Seville", "Microcredenciales universitarias": "University micro-credentials", "Big data, inteligencia artificial y SIG para la planificación territorial": "Big data, artificial intelligence and GIS for regional planning", "Del análisis espacial al gemelo digital de la realidad": "From spatial analysis to the digital twin of reality", "Utilización de ArcGIS Online en las aulas de secundaria": "Using ArcGIS Online in secondary-school classrooms", "Certificaciones": "Certifications", "cursos MOOC": "MOOC courses", "ArcGIS Pro Avanzado": "ArcGIS Pro Advanced", "QGIS Avanzado": "QGIS Advanced", "Herramientas y conocimientos": "Tools and skills", "Software SIG": "GIS software", "Avanzado": "Advanced", "3D y gemelos digitales": "3D and digital twins", "Nubes de puntos LiDAR (PNOA)": "LiDAR point clouds (PNOA)", "Sombras y alturas desde LiDAR": "Shade and heights from LiDAR", "Modelado de patrimonio": "Heritage modelling", "Datos y visualización": "Data and visualisation", "Análisis de redes e isócronas": "Network analysis and isochrones", "Localización-asignación": "Location-allocation", "Big data e IA aplicados al territorio": "Big data and AI for spatial planning", "Cartografía digital": "Digital cartography", "Idiomas": "Languages", "Español": "Spanish", "Nativo": "Native", "Inglés": "English", "Preparando una certificación oficial de nivel superior.": "Preparing for an official higher-level certificate.", "Programación": "Programming", "Python y PyQGIS": "Python and PyQGIS", "GDAL y NumPy": "GDAL and NumPy", "Automatización de geoprocesos": "Geoprocessing automation", "Competencias": "Soft skills", "Trabajo en equipo": "Teamwork", "Capacidad de adaptación": "Adaptability", "Análisis geográfico riguroso": "Rigorous geographic analysis", "Hablemos de ciudades digitales": "Let's talk about digital cities", "Abierta a prácticas y primeras oportunidades en SIG, Smart City y gemelos digitales.": "Open to internships and first roles in GIS, Smart City and digital twins.", "Correo": "Email", "Ubicación": "Location", "Enviar un correo": "Send an email", "Portfolio de Geografía, SIG y gemelos digitales": "Geography, GIS and digital twins portfolio", "Hoja de mapa topográfico con curvas de nivel, un bloque urbano en 3D y una nube de puntos de una iglesia": "Topographic map sheet with contour lines and a 3D city block", "Gemelo digital de Triana desde el río, con el puente de Triana y los edificios coloreados por uso": "Digital twin of Triana from the river, with the Triana bridge and buildings coloured by use", "Gemelo digital de Triana con cada edificio dividido en plantas coloreadas por uso": "Digital twin of Triana with each building split into floors coloured by use", "Vista 3D de Los Remedios con LiDAR: torres en rojo donde la última planta queda fuera del alcance de la autoescala": "3D LiDAR view of Los Remedios: towers in red where the top floor is beyond the aerial ladder's reach", "Mapa de Sevilla con el tiempo a pie hasta el refugio climático más cercano, de azul (menos de 10 minutos) a rojo (más de 60)": "Map of Seville showing walking time to the nearest cooling centre, from blue (under 10 minutes) to red (over 60)", "Nube de puntos de la fachada de una iglesia con torre": "Point cloud of a church facade with a tower", "Esquema: la ambulancia recorre las calles mientras el dron vuela en línea recta hasta la misma parada cardiaca": "Sketch: the ambulance follows the streets while the drone flies straight to the same cardiac arrest", "Trazado esquemático de un circuito de carreras sobre una cuadrícula": "Schematic layout of a race circuit on a grid", "Otros trabajos de SIG": "Other GIS work", "Mapas de asignaturas del grado: teledetección, ordenación del territorio, rescate en montaña y cartografía temática.": "Maps from my degree courses: remote sensing, land-use planning, mountain rescue and thematic cartography.", "Carbono total estimado en suelos agrícolas con imágenes hiperespectrales EnMAP": "Total soil carbon in farmland estimated from EnMAP hyperspectral imagery", "Clasificación supervisada de usos del suelo en Sevilla con Sentinel-2": "Supervised land-cover classification of Seville with Sentinel-2", "Usos del suelo de la Mancomunidad del Valle Amblés (Ávila)": "Land use in the Valle Amblés district (Ávila)", "Riesgo de incendio en el Valle Amblés": "Wildfire risk in the Valle Amblés", "Propuesta de zonificación de la Sierra de la Hidalga (Ronda)": "Proposed zoning for the Sierra de la Hidalga (Ronda)", "Renta media por hogar en España": "Average household income in Spain", "TIGs, 4.º curso": "Geographic information technologies, 4th year", "Ordenación del Territorio, 3.º curso": "Land-use planning, 3rd year", "Recursos Naturales, 3.º curso": "Natural resources, 3rd year", "datos del IGN": "IGN data", "Teledetección": "Remote sensing", "ArcGIS Pro": "ArcGIS Pro", "Rescate en el Teide: isócronas de búsqueda desde el puesto de mando": "Mountain rescue on Mount Teide: search isochrones from the command post", "Delimitación de la cicatriz de un incendio en la costa de Huelva": "Mapping a wildfire burn scar on the Huelva coast", "Comarcalización institucional de la provincia de Málaga": "Official districts of the province of Málaga", "Los 40 primeros destinos del mundo por llegadas de turistas internacionales (2025)": "The world's top 40 destinations by international tourist arrivals (2025)", "SIG Ráster, 3.º curso": "Raster GIS, 3rd year", "Informática aplicada, 4.º curso": "Applied computing, 4th year", "Geografía del Turismo, 4.º curso": "Geography of tourism, 4th year", "Cartografía temática": "Thematic cartography", "Visores": "Viewers", "Visores 3D y web": "3D and web viewers", "Visor 3D": "3D viewer", "ArcGIS Online": "ArcGIS Online", "Teide": "Teide", "Abrir el visor 3D": "Open the 3D viewer", "Búsqueda y rescate en el Parque Nacional del Teide: escenas 3D interactivas en ArcGIS Online. Práctica de SIG Ráster, Universidad de Sevilla.": "Search and rescue in Teide National Park: interactive 3D scenes in ArcGIS Online. Raster GIS coursework, University of Seville.", "Ruta de rescate en 3D": "Rescue route in 3D", "Escenario A: gran nevada": "Scenario A: heavy snowfall", "Escenario B: colada de lava": "Scenario B: lava flow", "Ruta de menor coste desde el puesto de mando hasta la víctima, calculada sobre una superficie de fricción con pendiente, rugosidad y cobertura del suelo.": "Least-cost route from the command post to the casualty, computed over a friction surface built from slope, roughness and land cover.", "La misma operación con nieve y senderos bloqueados: cómo cambian la ruta y el tiempo de llegada en condiciones invernales severas.": "The same operation with snow and blocked trails: how the route and arrival time change in severe winter conditions.", "Reactivación volcánica: la colada se modela como escorrentía y la ruta de rescate se desvía para esquivarla.": "Volcanic reactivation: the lava flow is modelled like surface runoff and the rescue route is diverted around it.", "Rescate en el Teide: cobertura de radio y zonas de sombra": "Mountain rescue on Mount Teide: radio coverage and dead zones", "Pendientes del Parque Nacional del Teide a partir del MDT de 5 m": "Slopes in Teide National Park from the 5 m DTM", "Escena 3D del Teide con la ruta de evacuación de menor esfuerzo desde la víctima hasta el puesto de mando": "3D scene of Mount Teide with the least-effort evacuation route from the casualty to the command post", "Análisis ráster": "Raster analysis", "Escenas 3D": "3D scenes", "Búsqueda y rescate en el Teide: del análisis ráster al gemelo digital": "Search and rescue on Mount Teide: from raster analysis to a digital twin", "En alta montaña un radio de búsqueda no sirve: el relieve decide hasta dónde llega una patrulla. Con el MDT de 5 m construí una superficie de fricción (pendiente 60 %, rugosidad 20 %, cobertura 20 %), elegí por multicriterio el puesto de mando, delimité las fases de búsqueda con isócronas de esfuerzo, tracé la ruta de evacuación de menor coste y mapeé las zonas sin cobertura de radio. Después sometí el modelo a una gran nevada y a una colada de lava.": "In high mountains a search radius is useless: the terrain decides how far a patrol can get. From the 5 m DTM I built a friction surface (slope 60%, roughness 20%, land cover 20%), sited the command post with a multi-criteria model, mapped the search phases as effort isochrones, traced the least-cost evacuation route and mapped radio dead zones. Then I stress-tested the model with a heavy snowfall and a lava flow.", "Fases de búsqueda por isócronas de esfuerzo": "Search phases as effort isochrones", "Pendiente media desde la fase 4": "Mean slope from phase 4 onwards", "Esfuerzo de evacuación con nieve": "Evacuation effort in snow", "×3": "×3", "7": "7", "54°": "54°", "Práctica de SIG: Datos Ráster, Universidad de Sevilla, curso 2025-26.": "Coursework for GIS: Raster Data, University of Seville, 2025-26.", "Ver las escenas 3D interactivas": "See the interactive 3D scenes", "Descargar CV": "Download CV", "Leer la memoria completa (PDF)": "Read the full report (PDF)", "Memorias completas": "Full reports", "Los trabajos de los que salen estos mapas, en PDF.": "The reports these maps come from, as PDFs.", "Abrir PDF": "Open PDF", "Análisis territorial de la comarca de El Condado (Jaén)": "Territorial analysis of El Condado county (Jaén)", "Geografía de Andalucía, 2025-26": "Geography of Andalusia, 2025-26", "Plan de Ordenación del Territorio de la Mancomunidad del Valle Amblés": "Spatial plan for the Valle Amblés association of municipalities", "Ordenación del Territorio a distintas escalas, 2025-26": "Spatial Planning at Different Scales, 2025-26", "Propuesta de bases de ordenación territorial del Valle Amblés": "Proposed spatial planning framework for Valle Amblés", "Memoria de la Sierra de la Hidalga (Ronda)": "Sierra de la Hidalga report (Ronda)", "Retrato de Laura Pinzón Peña": "Portrait of Laura Pinzón Peña", "Logotipo de Cartografía Pinzón: rosa de los vientos sobre un mapa antiguo": "Cartografía Pinzón logo: a compass rose over an old map", "2023 – 2027 (previsto)": "2023 – 2027 (expected)", "Actualización del visor cartográfico del Colegio sobre suelo industrial, el": "Updating the association's industrial land web map, the", "Catálogo de Suelo Industrial de Andalucía": "Andalusian Industrial Land Catalogue"};
+  const texts = [];
+  const tw2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let nd;
+  while ((nd = tw2.nextNode())) { if (nd.parentElement.closest('script,style,#lang')) continue; const k = nd.nodeValue.trim(); if (EN[k]) texts.push([nd, nd.nodeValue, k]); }
+  const attrs = [];
+  document.querySelectorAll('[alt],[aria-label]').forEach(el => ['alt', 'aria-label'].forEach(a => { const v = el.getAttribute(a); if (v && EN[v]) attrs.push([el, a, v]); }));
+  const btn = document.getElementById('lang');
+  const setLang = l => {
+    const en = l === 'en';
+    texts.forEach(([n, o, k]) => { n.nodeValue = en ? o.replace(k, EN[k]) : o; });
+    attrs.forEach(([el, a, v]) => el.setAttribute(a, en ? EN[v] : v));
+    document.documentElement.lang = en ? 'en' : 'es';
+    btn.textContent = en ? 'Español' : 'English';
+    btn.setAttribute('aria-label', en ? 'Ver en español' : 'View in English');
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  btn.addEventListener('click', () => { const l = document.documentElement.lang === 'en' ? 'es' : 'en'; setLang(l); try { history.replaceState(null, '', l === 'en' ? '#en' : location.pathname + location.search); } catch (e) {} });
+  let start = location.hash === '#en' ? 'en' : 'es';
+  if (location.hash !== '#en') { try { if (localStorage.getItem('lang') === 'en') start = 'en'; } catch (e) {} }
+  if (start === 'en') setLang('en');
+
+}
+</script>
+</body>
+</html>
