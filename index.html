@@ -104,6 +104,17 @@ ul.tags li:not(:last-child)::after{content:"·";margin:0 .55em;font-style:normal
 .two-l ul{margin:4px 0 0;padding-left:18px}
 .two-l li{margin-bottom:6px}
 
+
+/* featured cards v2: picture band on top at a fixed 21:9, text below in two columns */
+.feat,.feat.rev{flex-direction:column}
+.feat .art.strip{flex:none;aspect-ratio:21/9;min-height:0;display:flex;gap:1px;background:var(--ink);border:0;border-bottom:1px solid var(--ink)}
+.strip figure{margin:0;flex:1;position:relative;overflow:hidden;background:#fff}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:var(--land);color:var(--ink);border:1px solid var(--ink);padding:3px 9px;font-size:14px;font-style:italic;line-height:1.35}
+.feat .txt.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 44px;align-items:start;padding:30px 34px 32px}
+.cols>div>*:first-child{margin-top:0}
+@media(max-width:899px){.feat .art.strip{aspect-ratio:16/10}.feat .txt.cols{grid-template-columns:minmax(0,1fr);padding:22px 20px}.strip figcaption{position:static;max-width:none;border:0;border-top:1px solid var(--ink)}.strip figure{display:flex;flex-direction:column}.strip img{position:relative;flex:1;min-height:0}}
+@media(max-width:600px){.feat .art.strip{flex-direction:column;aspect-ratio:auto}.strip figure{aspect-ratio:4/3}}
 /* featured plates: every featured image is a framed 4:3 plate with a caption, like the 1884 plan */
 .feat .art.plate2{flex:0 0 50%;aspect-ratio:auto;min-height:0;background:var(--wash);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px}
 .plate2 figure{margin:0;background:#fff;border:1px solid var(--ink);padding:7px}
@@ -217,64 +228,74 @@ footer small{display:block;margin-top:36px;opacity:.75;font-size:14px;font-style
   <h2>Proyectos destacados</h2>
   <div class="grid">
     <article class="card feat">
-      <div class="art plate2"><figure><div><img src="img/triana-plantas-uso.jpg" alt="Gemelo digital de Triana con cada edificio dividido en plantas coloreadas por uso" style="object-position:40% 50%"></div><figcaption>Cada edificio, dividido en plantas con su uso.</figcaption></figure><figure><div><img src="img/triana-vista-rio.jpg" alt="Gemelo digital de Triana desde el río, con el puente de Triana y los edificios coloreados por uso" style="object-position:55% 50%"></div><figcaption>Triana desde el río, con el puente. Capturas en ArcGIS Pro.</figcaption></figure></div>
-      <div class="txt">
+      <div class="art strip"><figure><img src="img/triana-plantas-uso.jpg" alt="Gemelo digital de Triana con cada edificio dividido en plantas coloreadas por uso" style="object-position:40% 60%"><figcaption>Cada edificio, dividido en plantas con su uso.</figcaption></figure><figure><img src="img/triana-vista-rio.jpg" alt="Gemelo digital de Triana desde el río, con el puente de Triana y los edificios coloreados por uso" style="object-position:55% 50%"><figcaption>Triana desde el río, con el puente. Capturas en ArcGIS Pro.</figcaption></figure></div>
+      <div class="txt cols"><div>
         <div class="meta"><span class="wip">En curso</span> Trabajo de Fin de Grado<span class="sep">·</span>Defensa en junio de 2027</div>
         <h3 style="font-size:28px">Gemelo digital de Triana: turistificación entre 2008 y 2026</h3>
         <p>Un gemelo digital del barrio de Triana para medir cómo el turismo ha transformado su vivienda y su comercio. Cada edificio está dividido en plantas con su uso, y el modelo se alimenta de tres bases: comercio, vivienda turística y alojamiento reglado.</p>
-        <dl class="kpis"><div><dt>Edificios LOD2 con techos de LiDAR</dt><dd>7.505</dd></div><div><dt>Plantas con su uso</dt><dd>40.071</dd></div><div><dt>Años de comercio inventariados</dt><dd>2008–2026</dd></div></dl>
+        </div>
+        <div><dl class="kpis"><div><dt>Edificios LOD2 con techos de LiDAR</dt><dd>7.505</dd></div><div><dt>Plantas con su uso</dt><dd>40.071</dd></div><div><dt>Años de comercio inventariados</dt><dd>2008–2026</dd></div></dl>
         <div class="two-l">
           <div><b>Hecho</b><ul><li>Modelo 3D en LOD1, LOD2 y LOD3 (19 hitos), mobiliario, puentes y 95 paradas de bus y Sevici con su estado cada 10 minutos</li><li>Alojamiento turístico por planta desde el Registro de Turismo de Andalucía y el Catastro</li><li>Cubo espacio-temporal de vivienda turística 2016-2025 en hexágonos de 50 m: un núcleo persistente en el frente fluvial</li></ul></div>
           <div><b>En marcha</b><ul><li>Inventario de comercio de campo 2008-2026 con Street View</li><li>Modelo de flujos de turistas con Network Analyst, validado con conteos</li><li>Escenario a 2030: gemelo predictivo</li></ul></div>
         </div>
         <p class="need">Facultad de Geografía e Historia, Universidad de Sevilla. Tutores: Arsenio Villar Lama y Andrea Ruiz Romera. Incluye datos de reseñas y sentimiento cedidos por CONTURSA (Data Appeal).</p>
         <ul class="tags"><li>ArcGIS Pro</li><li>3D Analyst</li><li>Network Analyst</li><li>Spatial Analyst</li><li>ArcGIS Urban</li><li>Data Pipelines</li><li>Notebooks</li></ul>
+        </div>
       </div>
     </article>
     <article class="card feat rev">
-      <div class="art plate2"><figure><div><img src="img/bomberos.jpg" alt="Vista 3D de Los Remedios con LiDAR: torres en rojo donde la última planta queda fuera del alcance de la autoescala" style="object-position:50% 50%"></div><figcaption>Los Remedios en 3D con LiDAR: en rojo, torres cuya última planta queda fuera del alcance de la autoescala.</figcaption></figure></div>
-      <div class="txt">
+      <div class="art strip"><figure><img src="img/bomberos.jpg" alt="Vista 3D de Los Remedios con LiDAR: torres en rojo donde la última planta queda fuera del alcance de la autoescala" style="object-position:50% 55%"><figcaption>Los Remedios en 3D con LiDAR: en rojo, torres cuya última planta queda fuera del alcance de la autoescala.</figcaption></figure></div>
+      <div class="txt cols"><div>
         <div class="meta">Áreas de influencia<span class="sep">·</span>Emergencias<span class="sep">·</span>LiDAR 3D<span class="sep">·</span>2026</div>
         <h3 style="font-size:28px">El Parque de Bomberos Oeste y el alcance real de la autoescala</h3>
         <p>Sevilla tiene cuatro parques de bomberos y ninguno al oeste del río. Diagnostiqué la situación ex ante con áreas de influencia, umbrales y alcances, y evalué un nuevo Parque Oeste en el solar de Los Gordales. Con la nube de puntos LiDAR comprobé, edificio por edificio, si la autoescala llega a la última planta.</p>
-        <dl class="kpis"><div><dt>Tiempo medio a Triana y Los Remedios</dt><dd>6,6 → 4,1 min</dd></div><div><dt>Vecinos del oeste a 6 min o menos</dt><dd>99,3 %</dd></div><div><dt>Personas en edificios altos sin posición útil de escala</dt><dd>30.275</dd></div></dl>
+        </div>
+        <div><dl class="kpis"><div><dt>Tiempo medio a Triana y Los Remedios</dt><dd>6,6 → 4,1 min</dd></div><div><dt>Vecinos del oeste a 6 min o menos</dt><dd>99,3 %</dd></div><div><dt>Personas en edificios altos sin posición útil de escala</dt><dd>30.275</dd></div></dl>
         <p class="doc"><a href="https://drive.google.com/file/d/1sLJHCPPLWdMyqF39LU9d8XxbuxTDIvy9/view" target="_blank" rel="noopener">Leer la memoria completa (PDF)</a></p>
         <p class="need">Práctica de SIGs Aplicados al Análisis Socioeconómico, Universidad de Sevilla. Profesores: J. G. Moreno Navarro y Gustavo A. Contreras Cabrera.</p>
         <ul class="tags"><li>QGIS 3.34</li><li>Python</li><li>Análisis de redes</li><li>LiDAR PNOA 2024</li><li>Catastro</li></ul>
+        </div>
       </div>
     </article>
     <article class="card feat">
-      <div class="art plate2"><figure><div><img src="img/refugios.jpg" alt="Mapa de Sevilla con el tiempo a pie hasta el refugio climático más cercano, de azul (menos de 10 minutos) a rojo (más de 60)" class="fit"></div><figcaption>Tiempo a pie hasta el refugio climático más cercano: de azul (menos de 10 min) a rojo (más de 60).</figcaption></figure></div>
-      <div class="txt">
+      <div class="art strip"><figure><img src="img/refugios.jpg" alt="Mapa de Sevilla con el tiempo a pie hasta el refugio climático más cercano, de azul (menos de 10 minutos) a rojo (más de 60)" style="object-position:45% 42%"><figcaption>Tiempo a pie hasta el refugio climático más cercano: de azul (menos de 10 min) a rojo (más de 60).</figcaption></figure></div>
+      <div class="txt cols"><div>
         <div class="meta">Accesibilidad<span class="sep">·</span>Clima urbano<span class="sep">·</span>Equidad<span class="sep">·</span>2026</div>
         <h3 style="font-size:28px">Isócronas térmicas: refugios climáticos y población mayor</h3>
         <p>¿Qué parte de la población de 65 años o más llega a pie a un refugio climático abierto en 10 minutos, hora a hora en un día de julio? Recorrí la red peatonal real desde 110.974 portales y penalicé cada tramo de calle según la sombra calculada con LiDAR.</p>
-        <dl class="kpis"><div><dt>Cobertura a las 17:00, hoy</dt><dd>1,1 %</dd></div><div><dt>Pensión más baja frente a la más alta</dt><dd>0,8 % / 6,0 %</dd></div><div><dt>Abriendo 10 edificios públicos</dt><dd>19,4 %</dd></div></dl>
+        </div>
+        <div><dl class="kpis"><div><dt>Cobertura a las 17:00, hoy</dt><dd>1,1 %</dd></div><div><dt>Pensión más baja frente a la más alta</dt><dd>0,8 % / 6,0 %</dd></div><div><dt>Abriendo 10 edificios públicos</dt><dd>19,4 %</dd></div></dl>
         <p class="doc"><a href="https://drive.google.com/file/d/13FkDBYONVEb40dc8iOqICR90N3zi0i2g/view" target="_blank" rel="noopener">Leer la memoria completa (PDF)</a></p>
         <p class="need">Práctica de SIGs Aplicados al Análisis Socioeconómico, Universidad de Sevilla. Profesores: J. G. Moreno Navarro y Gustavo A. Contreras Cabrera.</p>
         <ul class="tags"><li>QGIS 3.34</li><li>PyQGIS</li><li>GRASS GIS</li><li>GDAL<span class="sep">·</span>NumPy</li><li>Sombras con LiDAR</li></ul>
+        </div>
       </div>
     </article>
         <article class="card feat rev">
-      <div class="art plate2"><figure><div><img src="img/teide-scene-ruta.jpg" alt="Escena 3D del Teide con la ruta de evacuación de menor esfuerzo desde la víctima hasta el puesto de mando" style="object-position:60% 50%"></div><figcaption>Escena 3D en ArcGIS Online: ruta de evacuación de menor esfuerzo.</figcaption></figure></div>
-      <div class="txt">
+      <div class="art strip"><figure><img src="img/teide-scene-ruta.jpg" alt="Escena 3D del Teide con la ruta de evacuación de menor esfuerzo desde la víctima hasta el puesto de mando" style="object-position:55% 35%"><figcaption>Escena 3D en ArcGIS Online: ruta de evacuación de menor esfuerzo.</figcaption></figure></div>
+      <div class="txt cols"><div>
         <div class="meta">Emergencias<span class="sep">·</span>Análisis ráster<span class="sep">·</span>Escenas 3D<span class="sep">·</span>2026</div>
         <h3 style="font-size:28px">Búsqueda y rescate en el Teide: del análisis ráster al gemelo digital</h3>
         <p>En alta montaña un radio de búsqueda no sirve: el relieve decide hasta dónde llega una patrulla. Con el MDT de 5 m construí una superficie de fricción (pendiente 60 %, rugosidad 20 %, cobertura 20 %), elegí por multicriterio el puesto de mando, delimité las fases de búsqueda con isócronas de esfuerzo, tracé la ruta de evacuación de menor coste y mapeé las zonas sin cobertura de radio. Después sometí el modelo a una gran nevada y a una colada de lava.</p>
-        <dl class="kpis"><div><dt>Fases de búsqueda por isócronas de esfuerzo</dt><dd>7</dd></div><div><dt>Pendiente media desde la fase 4</dt><dd>54°</dd></div><div><dt>Esfuerzo de evacuación con nieve</dt><dd>×3</dd></div></dl>
+        </div>
+        <div><dl class="kpis"><div><dt>Fases de búsqueda por isócronas de esfuerzo</dt><dd>7</dd></div><div><dt>Pendiente media desde la fase 4</dt><dd>54°</dd></div><div><dt>Esfuerzo de evacuación con nieve</dt><dd>×3</dd></div></dl>
         <p class="doc"><a href="https://drive.google.com/file/d/1utPmS6-_Cffvj0E55Hwas0ANv55ewQOx/view" target="_blank" rel="noopener">Leer la memoria completa (PDF)</a></p>
         <p class="need">Práctica de SIG: Datos Ráster, Universidad de Sevilla, curso 2025-26. <a href="#visores">Ver las escenas 3D interactivas</a>.</p>
         <ul class="tags"><li>ArcGIS Pro</li><li>Spatial Analyst</li><li>MDT05 PNOA</li><li>Distance Accumulation</li><li>Viewshed</li><li>ArcGIS Online</li></ul>
+        </div>
       </div>
     </article>
     <article class="card feat">
-      <div class="art plate2"><figure><div><img src="img/magdalena-nube-lidar.jpg" alt="Nube de puntos LiDAR del entorno de la Iglesia de la Magdalena, con los puntos de edificio de la iglesia en rojo" loading="lazy"></div><figcaption>Nube LiDAR del PNOA 2020: en rojo, los puntos de edificio que caen sobre la iglesia.</figcaption></figure><figure><div><img src="img/magdalena-modelo-3d.jpg" alt="Modelo 3D de la Iglesia de la Magdalena en rojo, con cada pieza extruida a su altura LiDAR, entre las manzanas del entorno" loading="lazy"></div><figcaption>Cada pieza de la iglesia, extruida a su altura LiDAR, entre las manzanas del entorno.</figcaption></figure></div>
-      <div class="txt">
+      <div class="art strip"><figure><img src="img/magdalena-nube-lidar.jpg" alt="Nube de puntos LiDAR del entorno de la Iglesia de la Magdalena, con los puntos de edificio de la iglesia en rojo" loading="lazy"><figcaption>Nube LiDAR del PNOA 2020: en rojo, los puntos de edificio que caen sobre la iglesia.</figcaption></figure><figure><img src="img/magdalena-modelo-3d.jpg" alt="Modelo 3D de la Iglesia de la Magdalena en rojo, con cada pieza extruida a su altura LiDAR, entre las manzanas del entorno" loading="lazy"><figcaption>Cada pieza de la iglesia, extruida a su altura LiDAR, entre las manzanas del entorno.</figcaption></figure></div>
+      <div class="txt cols"><div>
         <div class="meta">Gemelo digital<span class="sep">·</span>Patrimonio<span class="sep">·</span>Prácticas 2025</div>
         <h3 style="font-size:28px">Iglesia de la Magdalena, Sevilla</h3>
         <p>En mis prácticas en TCA Cartografía y Geomática modelé en 3D la Iglesia de la Magdalena y su entorno, en el casco antiguo de Sevilla. Recorté la nube LiDAR del PNOA 2020 sobre la iglesia, separé los puntos de edificio del suelo y la vegetación, y di a cada pieza de la planta su altura con los puntos que caen dentro: la media entre la cota máxima y la cota media. El modelo se integra después en la escena urbana con CityEngine y ArcGIS Urban.</p>
-        <dl class="kpis"><div><dt>Piezas de la iglesia con altura LiDAR</dt><dd>121</dd></div><div><dt>Superficie en planta</dt><dd>4.174 m²</dd></div><div><dt>Altura máxima sobre la calle</dt><dd>35 m</dd></div></dl>
+        </div>
+        <div><dl class="kpis"><div><dt>Piezas de la iglesia con altura LiDAR</dt><dd>121</dd></div><div><dt>Superficie en planta</dt><dd>4.174 m²</dd></div><div><dt>Altura máxima sobre la calle</dt><dd>35 m</dd></div></dl>
         <ul class="tags"><li>ArcGIS Pro</li><li>LiDAR PNOA 2020</li><li>LAS Dataset</li><li>ArcGIS CityEngine</li><li>ArcGIS Urban</li></ul>
+        </div>
       </div>
     </article>
   </div>
@@ -321,7 +342,6 @@ footer small{display:block;margin-top:36px;opacity:.75;font-size:14px;font-style
       <figure><a href="img/map-valle-ambles-usos.jpg" target="_blank" rel="noopener"><img src="img/map-valle-ambles-usos.jpg" alt="Usos del suelo de la Mancomunidad del Valle Amblés (Ávila)"></a><figcaption><b>Usos del suelo de la Mancomunidad del Valle Amblés (Ávila)</b><span>Ordenación del Territorio, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
       <figure><a href="img/map-valle-ambles-incendio.jpg" target="_blank" rel="noopener"><img src="img/map-valle-ambles-incendio.jpg" alt="Riesgo de incendio en el Valle Amblés"></a><figcaption><b>Riesgo de incendio en el Valle Amblés</b><span>Ordenación del Territorio, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
       <figure><a href="img/map-sierra-hidalga.jpg" target="_blank" rel="noopener"><img src="img/map-sierra-hidalga.jpg" alt="Propuesta de zonificación de la Sierra de la Hidalga (Ronda)"></a><figcaption><b>Propuesta de zonificación de la Sierra de la Hidalga (Ronda)</b><span>Recursos Naturales, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
-      <figure><a href="img/map-renta-espana.jpg" target="_blank" rel="noopener"><img src="img/map-renta-espana.jpg" alt="Renta media por hogar en España"></a><figcaption><b>Renta media por hogar en España</b><span>Cartografía<span class="sep">·</span>datos del IGN</span></figcaption></figure>
       <figure><a href="img/map-teide-isocronas.jpg" target="_blank" rel="noopener"><img src="img/map-teide-isocronas.jpg" alt="Rescate en el Teide: isócronas de búsqueda desde el puesto de mando"></a><figcaption><b>Rescate en el Teide: isócronas de búsqueda desde el puesto de mando</b><span>SIG Ráster, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
       <figure><a href="img/map-teide-radio.jpg" target="_blank" rel="noopener"><img src="img/map-teide-radio.jpg" alt="Rescate en el Teide: cobertura de radio y zonas de sombra"></a><figcaption><b>Rescate en el Teide: cobertura de radio y zonas de sombra</b><span>SIG Ráster, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
       <figure><a href="img/map-teide-pendientes.jpg" target="_blank" rel="noopener"><img src="img/map-teide-pendientes.jpg" alt="Pendientes del Parque Nacional del Teide a partir del MDT de 5 m"></a><figcaption><b>Pendientes del Parque Nacional del Teide a partir del MDT de 5 m</b><span>SIG Ráster, 3.º curso<span class="sep">·</span>ArcGIS Pro</span></figcaption></figure>
