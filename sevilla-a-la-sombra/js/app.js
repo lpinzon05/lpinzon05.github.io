@@ -67,7 +67,19 @@ async function iniciar() {
   tiempo();
 }
 
+/* Etiquetas del mapa base en el idioma del visor (el estilo trae nombres en inglés). */
+function etiquetasMapa() {
+  if (!mapa || !mapa.getStyle()) return;
+  const campo = ["coalesce", ["get", "name:" + idioma], ["get", "name"]];
+  for (const l of mapa.getStyle().layers) {
+    if (l.type !== "symbol" || l.source === "refugios") continue;
+    const tf = mapa.getLayoutProperty(l.id, "text-field");
+    if (tf && JSON.stringify(tf).includes("name")) mapa.setLayoutProperty(l.id, "text-field", campo);
+  }
+}
+
 function capas() {
+  etiquetasMapa();
   let antes = mapa.getStyle().layers.find((l) => l.type === "symbol")?.id;
   mapa.addSource("red", { type: "geojson", data: grafo.geojson(), tolerance: 0.3 });
   mapa.addLayer({ id: "red", type: "line", source: "red", layout: { "line-cap": "round", "line-join": "round" },
@@ -359,7 +371,7 @@ function aplicarIdioma() {
   $("#btn-idioma").textContent = idioma === "en" ? "ES" : "EN";
   $("#btn-idioma").setAttribute("aria-label", idioma === "en" ? "Español" : "English");
   $("#info .es").hidden = idioma !== "es"; $("#info .en").hidden = idioma !== "en";
-  if (grafo) { if (modo === "ruta") calcularRuta(); ayuda(); tiempo(); }
+  if (grafo) { if (modo === "ruta") calcularRuta(); ayuda(); tiempo(); etiquetasMapa(); }
 }
 
 iniciar().catch((e) => { console.error(e); $("#cargando div span").textContent = "Error: " + e.message; });
