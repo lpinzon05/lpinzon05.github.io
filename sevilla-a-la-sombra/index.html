@@ -8,7 +8,10 @@
 <meta name="theme-color" content="#fbf8f1">
 <meta property="og:title" content="Sevilla a la sombra">
 <meta property="og:description" content="Camina por la sombra: rutas a pie calculadas con la sombra real de cada acera, hora a hora, con refugios climáticos y fuentes.">
-<meta property="og:image" content="img/captura.jpg">
+<meta property="og:image" content="https://lpinzon05.github.io/sevilla-a-la-sombra/img/captura.jpg">
+<meta property="og:url" content="https://lpinzon05.github.io/sevilla-a-la-sombra/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/icono-192.png">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
@@ -36,11 +39,13 @@
     <div class="fila">
       <label for="hora" data-i18n="hora">Hora</label>
       <output id="hora-txt">17:00</output>
+      <button id="btn-play" class="txt peque" aria-label="Animar el día" data-i18n-title="animar" title="Animar el día">▶</button>
       <button id="btn-ahora" class="txt peque" data-i18n="ahora">Ahora</button>
     </div>
     <input id="hora" type="range" min="9" max="21" step="0.25" value="17">
     <div class="escala"><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
     <p id="resumen-hora" class="nota"></p>
+    <p id="calor" class="aviso" hidden></p>
   </section>
 
   <nav class="pestanas" role="tablist">
@@ -62,10 +67,17 @@
     <ul id="sugerencias" class="sugerencias" hidden></ul>
     <div class="preferencia">
       <span data-i18n="pref">¿Cuánto te importa la sombra?</span>
-      <div class="seg" role="radiogroup">
+      <div class="seg" id="seg-beta" role="radiogroup">
         <button data-beta="1.5" data-i18n="pref1">Algo</button>
         <button data-beta="3" class="activa" data-i18n="pref2">Bastante</button>
         <button data-beta="6" data-i18n="pref3">Mucho</button>
+      </div>
+    </div>
+    <div class="preferencia">
+      <span data-i18n="ritmo">Ritmo</span>
+      <div class="seg" id="seg-ritmo" role="radiogroup">
+        <button data-v="1.2" class="activa" data-i18n="ritmo1">Normal · 4,3 km/h</button>
+        <button data-v="0.9" data-i18n="ritmo2">Tranquilo · 3,2 km/h</button>
       </div>
     </div>
     <div id="resultado" class="resultado" hidden></div>
@@ -82,6 +94,12 @@
 
   <section class="leyenda">
     <div class="rampa"><span data-i18n="sombra">sombra</span><i></i><span data-i18n="sol">sol</span></div>
+    <div class="capas">
+      <label><input type="checkbox" id="c-red" checked> <span data-i18n="capa_red">Sombra de las aceras</span></label>
+      <label><input type="checkbox" id="c-ref" checked> <span data-i18n="capa_ref">Refugios</span></label>
+      <label><input type="checkbox" id="c-fue" checked> <span data-i18n="capa_fue">Fuentes</span></label>
+      <label id="l-3d" hidden><input type="checkbox" id="c-3d"> <span data-i18n="capa_3d">Edificios 3D</span></label>
+    </div>
     <div class="simbolos">
       <span><b class="sim ref"></b><span data-i18n="ley_ref">refugio abierto</span></span>
       <span><b class="sim ref cerrado"></b><span data-i18n="ley_ref_c">cerrado</span></span>

@@ -13,7 +13,10 @@ En verano, en Sevilla, ir por la sombra no es un capricho: a 40 °C, unos minuto
 - calcula la **ruta más fresca** entre dos puntos a la hora que elijas, y la compara con la más corta: cuántos metros de sol te ahorras y cuántos minutos te cuesta;
 - te lleva por la sombra al **refugio climático abierto** o a la **fuente** más cercana;
 - pinta la sombra de **todas las aceras de Sevilla** (1.582 km de red peatonal) a cada hora, de 9:00 a 21:00;
-- funciona en el móvil, en español e inglés, y cada ruta se puede compartir con un enlace.
+- te dice **a qué hora conviene salir**: el sol de tu camino a cada hora, de 9 a 21;
+- anima el día para ver cómo se mueve la sombra, y levanta los **edificios en 3D**;
+- avisa si hoy se esperan 38 °C o más (previsión de Open-Meteo) y adapta el tiempo a un **ritmo tranquilo** (3,2 km/h) para personas mayores;
+- funciona en el móvil, en español e inglés, **sin conexión** (se instala como app) y cada ruta se puede compartir con un enlace.
 
 ## Cómo funciona
 
@@ -42,6 +45,7 @@ Todo se calcula **en tu navegador**: no hay servidor ni se guarda tu ubicación.
 
 ```
 index.html, css/, js/            visor (MapLibre GL, sin dependencias de compilación)
+sw.js, manifest.webmanifest      app instalable que funciona sin conexión
 js/grafo.js                      lectura del binario, A* y Dijkstra a varios destinos
 scripts/01_exportar_red.py       red_termica.gpkg -> data/red.bin (geopandas + numpy)
 scripts/02_exportar_refugios.py  capa de refugios -> data/refugios.csv
@@ -67,7 +71,10 @@ In a Seville summer, walking in the shade is not a whim: at 40 °C a few minutes
 - finds the **coolest walking route** between two points at the time you choose and compares it with the shortest one: how many metres of sun you avoid and how many minutes it costs;
 - guides you through the shade to the nearest **open cooling centre** or **drinking fountain**;
 - shows the shade of **every pavement in Seville** for each hour from 9:00 to 21:00;
-- works on mobile, in Spanish and English, and every route can be shared as a link.
+- tells you **the best time to leave**: the sun on your walk at every hour from 9:00 to 21:00;
+- plays the day so you can watch the shade move, and raises the **buildings in 3D**;
+- warns when 38 °C or more is forecast today (Open-Meteo) and adjusts times to an **easy pace** (3.2 km/h) for older people;
+- works on mobile, in Spanish and English, **offline** (installable as an app), and every route can be shared as a link.
 
 **How it works.** Sun rays for 15 July were ray-traced hour by hour over Spain's national **PNOA LiDAR** surface model (2020, 2 m, calibrated; 2024 LiDAR at 0.5 m in the centre), covering 1,582 km of walking network. Kerbs from the city's 1:500 map give each pavement segment its **sunlit fraction** per hour. Routing runs in the browser (A*) with cost `length × (1 + (β − 1) × sunlit fraction)` (Melnikov et al., 2022); "Some", "Quite" and "A lot" mean β = 1.5, 3 and 6. Nothing is sent to a server and your location is not stored.
 

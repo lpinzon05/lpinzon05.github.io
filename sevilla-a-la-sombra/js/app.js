@@ -2,7 +2,7 @@
 "use strict";
 (() => {
 const $ = (s) => document.querySelector(s);
-const V = 1.2;                                   // m/s, velocidad a pie
+let V = +(localStorage.getItem("ritmo") || 1.2);   // m/s, velocidad a pie (1,2 normal; 0,9 tranquilo)
 const ESTILO_VECTORIAL = "https://tiles.openfreemap.org/styles/positron";
 const ESTILO_RASTER = {
   version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
@@ -103,7 +103,18 @@ function capas() {
     layout: { "text-field": ["get", "nombre"], "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 9,
       "text-font": ["Noto Sans Regular"], "text-optional": true },
     paint: { "text-color": "#1d1b18", "text-halo-color": "#fbf8f1", "text-halo-width": 1.5 } });
+  // Edificios en 3D con la altura del mapa base (OpenMapTiles), si el estilo vectorial está disponible
+  if (mapa.getSource("openmaptiles")) {
+    mapa.addLayer({ id: "edificios-3d", type: "fill-extrusion", source: "openmaptiles", "source-layer": "building", minzoom: 14,
+      layout: { visibility: "none" },
+      paint: { "fill-extrusion-color": "#e6dfd2", "fill-extrusion-opacity": 0.85,
+        "fill-extrusion-height": ["coalesce", ["get", "render_height"], 9], "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0] } }, "ruta-corta");
+    $("#l-3d").hidden = false;
+  }
   mapa.on("click", "refugios", (e) => popupRefugio(e.features[0]));
+  mapa.on("click", "fuentes", (e) => popupFuente(e.features[0]));
+  mapa.on("mouseenter", "fuentes", () => mapa.getCanvas().style.cursor = "pointer");
+  mapa.on("mouseleave", "fuentes", () => mapa.getCanvas().style.cursor = "");
   mapa.on("mouseenter", "refugios", () => mapa.getCanvas().style.cursor = "pointer");
   mapa.on("mouseleave", "refugios", () => mapa.getCanvas().style.cursor = "");
 }
@@ -182,9 +193,49 @@ function calcularRuta() {
     <span class="barra"><i style="width:${pc(r)}%"></i></span></div>`;
   let html = `<div class="opciones">${fila("sombra", T("ruta_sombra"), sombra, tS)}${iguales ? "" : fila("corta", T("ruta_corta"), corta, tC)}</div>`;
   html += `<p class="conclusion">${deNoche(hora) ? T("noche") : iguales ? T("igual") : T("ganas", ahorro.toLocaleString(idioma), Math.round(tS) - Math.round(tC))}</p>`;
+  if (!deNoche(hora)) html += perfilDia();
   html += `<button id="btn-compartir" class="txt peque">${T("compartir")}</button>`;
   mostrar("#resultado", html);
+  document.querySelectorAll("#perfil [data-h]").forEach((g) => g.onclick = () => ponerHora(+g.dataset.h));
   $("#btn-compartir").onclick = compartir;
+}
+
+/* Sol de la ruta por la sombra a cada hora calculada: ¿a qué hora conviene salir? */
+function perfilDia() {
+  const H = []; for (let h = Math.ceil(+$("#hora").min); h <= Math.floor(+$("#hora").max); h++) H.push(h);
+  const datos = H.map((h) => { const r = grafo.ruta(origen.nodo, destino.nodo, h, beta); return { h, pc: r ? 100 * r.alSol / Math.max(r.largo, 1) : 0, m: r ? r.alSol : 0 }; });
+  const mejor = datos.reduce((a, b) => (b.m < a.m ? b : a));
+  const W = 280, Hh = 64, bw = W / datos.length, tope = Math.max(30, ...datos.map((d) => d.pc));
+  let barras = "";
+  datos.forEach((d, i) => {
+    const alto = Math.max(1.5, d.pc / tope * (Hh - 14)), x = i * bw + 2, y = Hh - 12 - alto;
+    const actual = Math.abs(d.h - hora) < 0.5, col = d.h === mejor.h ? "#2b6c8c" : actual ? "#1d1b18" : "#c9a36a";
+    barras += `<g data-h="${d.h}" style="cursor:pointer"><title>${d.h}:00 · ${Math.round(d.pc)}${T("pct")} ${T("m_sol")}</title>
+      <rect x="${i * bw}" y="0" width="${bw}" height="${Hh}" fill="transparent"/>
+      <rect x="${x}" y="${y}" width="${bw - 4}" height="${alto}" fill="${col}"/>
+      ${d.h % 3 === 0 ? `<text x="${x + (bw - 4) / 2}" y="${Hh - 1}" text-anchor="middle">${d.h}</text>` : ""}</g>`;
+  });
+  // ¿desde qué hora de la tarde el camino queda casi entero a la sombra?
+  let desde = null;
+  for (let i = datos.length - 1; i >= 0 && datos[i].pc < 10; i--) if (datos[i].h >= 12) desde = datos[i].h;
+  const manana = datos.filter((d) => d.h <= 13).reduce((a, b) => (b.m < a.m ? b : a), datos[0]);
+  const txt = desde !== null && desde < H[H.length - 1] ? T("desde_hora", desde, manana.h, Math.round(manana.pc)) : T("mejor_hora", mejor.h, Math.round(mejor.pc));
+  return `<div id="perfil" class="perfil"><p class="nota">${txt}</p>
+    <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${T("perfil_aria")}">${barras}</svg></div>`;
+}
+
+/* Recorre el día de la hora actual a las 21:00 para ver moverse la sombra. */
+let anim = null;
+function animar() {
+  const b = $("#btn-play");
+  if (anim) { clearInterval(anim); anim = null; b.textContent = "▶"; return; }
+  b.textContent = "❚❚";
+  let h = hora >= +$("#hora").max ? +$("#hora").min : hora;
+  anim = setInterval(() => {
+    h += 0.25;
+    if (h > +$("#hora").max) { clearInterval(anim); anim = null; b.textContent = "▶"; return; }
+    ponerHora(h);
+  }, 160);
 }
 
 function pintarRuta(r, corta) {
@@ -228,10 +279,27 @@ function irA(tipo) {
 function eventos() {
   $("#hora").addEventListener("input", (e) => ponerHora(+e.target.value));
   $("#btn-ahora").onclick = () => ponerHora(Math.min(+$("#hora").max, Math.max(+$("#hora").min, horaSevilla())));
-  document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => {
-    document.querySelectorAll(".seg button").forEach((x) => x.classList.toggle("activa", x === b));
+  document.querySelectorAll("#seg-beta button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll("#seg-beta button").forEach((x) => x.classList.toggle("activa", x === b));
     beta = +b.dataset.beta; calcularRuta(); escribirHash();
   });
+  document.querySelectorAll("#seg-ritmo button").forEach((b) => {
+    b.classList.toggle("activa", +b.dataset.v === V);
+    b.onclick = () => {
+      document.querySelectorAll("#seg-ritmo button").forEach((x) => x.classList.toggle("activa", x === b));
+      V = +b.dataset.v; localStorage.setItem("ritmo", V); calcularRuta();
+    };
+  });
+  $("#btn-play").onclick = animar;
+  const vis = (capa, on) => { for (const id of capa) if (mapa.getLayer(id)) mapa.setLayoutProperty(id, "visibility", on ? "visible" : "none"); };
+  $("#c-red").onchange = (e) => vis(["red"], e.target.checked);
+  $("#c-ref").onchange = (e) => vis(["refugios", "refugios-txt"], e.target.checked);
+  $("#c-fue").onchange = (e) => vis(["fuentes"], e.target.checked);
+  $("#c-3d").onchange = (e) => {
+    vis(["edificios-3d"], e.target.checked);
+    mapa.dragRotate[e.target.checked ? "enable" : "disable"]();
+    mapa.easeTo({ pitch: e.target.checked ? 55 : 0, bearing: e.target.checked ? -20 : 0, zoom: Math.max(mapa.getZoom(), e.target.checked ? 15.5 : 0), duration: 900 });
+  };
   $("#tab-ruta").onclick = () => cambiarModo("ruta");
   $("#tab-refugio").onclick = () => cambiarModo("refugio");
   $("#btn-ir-refugio").onclick = () => irA("refugio");
@@ -243,7 +311,7 @@ function eventos() {
     ponerPunto("origen", d.lon, d.lat, false); ponerPunto("destino", o.lon, o.lat);
   };
   mapa.on("click", (e) => {
-    if (mapa.queryRenderedFeatures(e.point, { layers: ["refugios"] }).length) return;
+    if (mapa.queryRenderedFeatures(e.point, { layers: ["refugios", "fuentes"].filter((l) => mapa.getLayer(l)) }).length) return;
     if (modo === "refugio") { if (ponerPunto("origen", e.lngLat.lng, e.lngLat.lat)) $("#txt-origen").value = coordTxt(e.lngLat.lng, e.lngLat.lat); return; }
     const cual = !origen ? "origen" : !destino ? "destino" : esperando;
     if (ponerPunto(cual, e.lngLat.lng, e.lngLat.lat)) {
@@ -317,22 +385,39 @@ async function buscar(cual, q) {
   } catch { ul.innerHTML = `<li class="nota">${T("sin_resultados")}</li>`; }
 }
 
+function botonIr(popup, coords) {
+  const b = document.createElement("button"); b.className = "txt peque ir"; b.textContent = T("ir_aqui");
+  b.onclick = () => {
+    popup.remove(); cambiarModo("ruta");
+    if (ponerPunto("destino", coords[0], coords[1])) { $("#txt-destino").value = coordTxt(coords[0], coords[1]); esperando = "origen"; origen ? encuadrar() : ayuda(); }
+  };
+  popup.getElement().querySelector(".maplibregl-popup-content").appendChild(b);
+}
+function popupFuente(f) {
+  const p = new maplibregl.Popup({ offset: 8, maxWidth: "240px" }).setLngLat(f.geometry.coordinates)
+    .setHTML(`<b>${T("fuente_titulo")}</b>${f.properties.nombre ? "<br>" + esc(f.properties.nombre) : ""}<br><small>OpenStreetMap</small><br>`).addTo(mapa);
+  botonIr(p, f.geometry.coordinates);
+}
 function popupRefugio(f) {
   const p = f.properties, ab = abierto(p, hora);
-  new maplibregl.Popup({ offset: 10, maxWidth: "260px" }).setLngLat(f.geometry.coordinates)
-    .setHTML(`<b>${esc(p.nombre)}</b><br><span class="${ab ? "ok" : "no"}">${T(ab ? "abierto" : "cerrado")}</span> · ${T("horario")} ${fmtHora(+p.h_ini)}–${fmtHora(+p.h_fin)}${p.dias && p.dias !== "L-D" ? " (" + esc(p.dias) + ")" : ""}${p.tipo ? "<br><small>" + esc(p.tipo) + "</small>" : ""}${p.direccion ? "<br><small>" + esc(p.direccion) + "</small>" : ""}${p.observaciones ? "<br><small><i>" + esc(p.observaciones) + "</i></small>" : ""}`)
+  const pop = new maplibregl.Popup({ offset: 10, maxWidth: "260px" }).setLngLat(f.geometry.coordinates)
+    .setHTML(`<b>${esc(p.nombre)}</b><br><span class="${ab ? "ok" : "no"}">${T(ab ? "abierto" : "cerrado")}</span> · ${T("horario")} ${fmtHora(+p.h_ini)}–${fmtHora(+p.h_fin)}${p.dias && p.dias !== "L-D" ? " (" + esc(p.dias) + ")" : ""}${p.tipo ? "<br><small>" + esc(p.tipo) + "</small>" : ""}${p.direccion ? "<br><small>" + esc(p.direccion) + "</small>" : ""}${p.observaciones ? "<br><small><i>" + esc(p.observaciones) + "</i></small>" : ""}<br>`)
     .addTo(mapa);
+  botonIr(pop, f.geometry.coordinates);
 }
 
 /* Tiempo actual en Sevilla (Open-Meteo, sin clave). */
 async function tiempo() {
   try {
-    const u = "https://api.open-meteo.com/v1/forecast?latitude=37.389&longitude=-5.984&current=temperature_2m,apparent_temperature,uv_index&timezone=Europe%2FMadrid";
-    const c = (await fetch(u).then((r) => r.json())).current;
+    const u = "https://api.open-meteo.com/v1/forecast?latitude=37.389&longitude=-5.984&current=temperature_2m,apparent_temperature,uv_index&daily=temperature_2m_max&forecast_days=1&timezone=Europe%2FMadrid";
+    const j = await fetch(u).then((r) => r.json()), c = j.current, max = j.daily?.temperature_2m_max?.[0];
     const el = $("#tiempo"), t = Math.round(c.temperature_2m), st = c.apparent_temperature != null ? Math.round(c.apparent_temperature) : null;
-    el.textContent = T("ahora_tiempo", t, st, c.uv_index != null ? Math.round(c.uv_index) : null);
+    el.textContent = T("ahora_tiempo", t, max != null ? Math.round(max) : null, c.uv_index != null ? Math.round(c.uv_index) : null);
+    el.title = st != null ? T("sensacion", st) : "";
     el.hidden = false;
-    if (t >= 38) { el.classList.add("calor"); el.title = T("calor"); }
+    const caliente = (max ?? t) >= 38;
+    el.classList.toggle("calor", caliente);
+    $("#calor").hidden = !caliente; if (caliente) $("#calor").innerHTML = T("calor_hoy", Math.round(max ?? t));
   } catch { /* sin conexión: no se muestra */ }
 }
 
@@ -351,7 +436,7 @@ function leerHash() {
   if (p.get("h") && isFinite(+p.get("h"))) { hora = +p.get("h"); leerHash.hayHora = true; }
   if (p.get("b") && isFinite(+p.get("b"))) {
     beta = +p.get("b");
-    document.querySelectorAll(".seg button").forEach((x) => x.classList.toggle("activa", +x.dataset.beta === beta));
+    document.querySelectorAll("#seg-beta button").forEach((x) => x.classList.toggle("activa", +x.dataset.beta === beta));
   }
 }
 async function compartir() {
@@ -374,5 +459,6 @@ function aplicarIdioma() {
   if (grafo) { if (modo === "ruta") calcularRuta(); ayuda(); tiempo(); etiquetasMapa(); }
 }
 
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 iniciar().catch((e) => { console.error(e); $("#cargando div span").textContent = "Error: " + e.message; });
 })();

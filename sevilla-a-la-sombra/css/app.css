@@ -121,3 +121,16 @@ input[type=range]{width:100%;margin:.5em 0 0;accent-color:var(--rojo);height:1.6
   .leyenda .simbolos{gap:.7em}
   .opciones{gap:.4em}
 }
+
+/* v2: capas, perfil horario, botones de popup */
+.capas{display:flex;flex-wrap:wrap;gap:.3em 1em;margin:.5em 0 .2em}
+.capas label{display:flex;align-items:center;gap:.3em;cursor:pointer}
+.capas input{accent-color:var(--tinta);margin:0}
+.perfil{margin:.2em 0 .6em}
+.perfil svg{width:100%;height:auto;display:block;margin-top:.3em;border-bottom:1px solid var(--tinta)}
+.perfil text{font:9px var(--serif);fill:var(--gris)}
+.perfil g:hover rect+rect{opacity:.75}
+.ir{margin-top:.5em;display:block}
+#btn-play{min-width:2em}
+#calor{margin:.5em 0 0}
+[hidden]{display:none!important}
