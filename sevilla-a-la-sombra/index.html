@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sevilla a la sombra</title>
+<meta name="description" content="Rutas a pie por la sombra en Sevilla, hora a hora, con refugios climáticos y fuentes. Sombra calculada con LiDAR.">
+<meta name="theme-color" content="#fbf8f1">
+<meta property="og:title" content="Sevilla a la sombra">
+<meta property="og:description" content="Camina por la sombra: rutas a pie calculadas con la sombra real de cada acera, hora a hora, con refugios climáticos y fuentes.">
+<meta property="og:image" content="img/captura.jpg">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="mapa" aria-label="Mapa"></div>
+
+<header class="cabecera">
+  <div class="titulo">
+    <h1>Sevilla <i>a la</i> sombra</h1>
+    <p class="sub" data-i18n="sub">Rutas a pie por la acera que da sombra</p>
+  </div>
+  <div class="acciones">
+    <span id="tiempo" class="tiempo" hidden></span>
+    <button id="btn-idioma" class="txt" aria-label="English">EN</button>
+    <button id="btn-info" class="txt" aria-label="Acerca de" data-i18n-aria="acerca">?</button>
+  </div>
+</header>
+
+<aside id="panel" class="panel">
+  <button id="asa" class="asa" aria-label="Mostrar u ocultar el panel"><span></span></button>
+
+  <section class="reloj">
+    <div class="fila">
+      <label for="hora" data-i18n="hora">Hora</label>
+      <output id="hora-txt">17:00</output>
+      <button id="btn-ahora" class="txt peque" data-i18n="ahora">Ahora</button>
+    </div>
+    <input id="hora" type="range" min="9" max="21" step="0.25" value="17">
+    <div class="escala"><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
+    <p id="resumen-hora" class="nota"></p>
+  </section>
+
+  <nav class="pestanas" role="tablist">
+    <button role="tab" id="tab-ruta" class="activa" aria-selected="true" data-i18n="tab_ruta">Ruta a la sombra</button>
+    <button role="tab" id="tab-refugio" aria-selected="false" data-i18n="tab_refugio">Refugio o fuente</button>
+  </nav>
+
+  <section id="modo-ruta" class="modo">
+    <div class="punto">
+      <span class="marca o">A</span>
+      <input id="txt-origen" type="search" placeholder="Origen: busca o toca el mapa" data-i18n-ph="ph_origen" autocomplete="off">
+      <button id="btn-gps" class="icono" title="Mi ubicación" data-i18n-title="mi_ubicacion" aria-label="Mi ubicación">◎</button>
+    </div>
+    <div class="punto">
+      <span class="marca d">B</span>
+      <input id="txt-destino" type="search" placeholder="Destino: busca o toca el mapa" data-i18n-ph="ph_destino" autocomplete="off">
+      <button id="btn-invertir" class="icono" title="Invertir" data-i18n-title="invertir" aria-label="Invertir">⇅</button>
+    </div>
+    <ul id="sugerencias" class="sugerencias" hidden></ul>
+    <div class="preferencia">
+      <span data-i18n="pref">¿Cuánto te importa la sombra?</span>
+      <div class="seg" role="radiogroup">
+        <button data-beta="1.5" data-i18n="pref1">Algo</button>
+        <button data-beta="3" class="activa" data-i18n="pref2">Bastante</button>
+        <button data-beta="6" data-i18n="pref3">Mucho</button>
+      </div>
+    </div>
+    <div id="resultado" class="resultado" hidden></div>
+  </section>
+
+  <section id="modo-refugio" class="modo" hidden>
+    <p class="nota" data-i18n="refugio_expl">Desde tu ubicación (o el punto A), el camino más fresco hasta:</p>
+    <div class="botones">
+      <button id="btn-ir-refugio" class="principal" data-i18n="ir_refugio">Refugio climático abierto</button>
+      <button id="btn-ir-fuente" class="principal sec" data-i18n="ir_fuente">Fuente de agua</button>
+    </div>
+    <div id="resultado-ref" class="resultado" hidden></div>
+  </section>
+
+  <section class="leyenda">
+    <div class="rampa"><span data-i18n="sombra">sombra</span><i></i><span data-i18n="sol">sol</span></div>
+    <div class="simbolos">
+      <span><b class="sim ref"></b><span data-i18n="ley_ref">refugio abierto</span></span>
+      <span><b class="sim ref cerrado"></b><span data-i18n="ley_ref_c">cerrado</span></span>
+      <span><b class="sim fuente"></b><span data-i18n="ley_fuente">fuente</span></span>
+    </div>
+  </section>
+  <p id="aviso" class="aviso" hidden></p>
+</aside>
+
+<div id="cargando" class="cargando"><div><b>Sevilla <i>a la</i> sombra</b><span data-i18n="cargando">Cargando la sombra de las aceras de Sevilla…</span></div></div>
+
+<dialog id="info" class="info">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <div lang="es" class="es">
+    <h2>Sevilla a la sombra</h2>
+    <p>En verano, en Sevilla, ir por la acera de la sombra no es un capricho: a 40 °C, unos minutos al sol cuentan. Este visor busca el camino a pie que más sombra te da a la hora que elijas, y te dice cuánto sol te ahorras y cuánto tiempo te cuesta.</p>
+    <h3>Cómo se calcula</h3>
+    <p>La sombra de edificios y árboles se ha calculado con el <b>LiDAR del PNOA</b> (modelo de superficies de 2020 a 2 m, calibrado; en el centro, LiDAR de 2024 a 0,5 m), trazando los rayos del sol del <b>15 de julio</b> hora a hora, y se ha medido sobre cada tramo de acera (bordillos de la cartografía 1:500 de la Gerencia de Urbanismo): 1.582 km de red peatonal.</p>
+    <p>Cada tramo cuesta <code>longitud × (1 + (β − 1) × fracción al sol)</code>: con β = 1 sale la ruta más corta; con β mayor, el algoritmo (A*) acepta rodeos para ganar sombra. «Algo», «Bastante» y «Mucho» son β = 1,5, 3 y 6. El tiempo supone 1,2 m/s.</p>
+    <h3>Límites</h3>
+    <p>La sombra es la de un día de pleno verano; en primavera y otoño el sol está más bajo y hay más sombra. Entre horas calculadas se interpola. Toldos, soportales y árboles plantados después del vuelo LiDAR no aparecen. Los horarios de los refugios pueden cambiar: compruébalos.</p>
+    <h3>Datos</h3>
+    <p>LiDAR: © Instituto Geográfico Nacional (CNIG), CC BY 4.0 · Cartografía 1:500: Gerencia de Urbanismo de Sevilla · Refugios: Ayuntamiento de Sevilla y Plan de Contingencia por Altas Temperaturas 2025 · Fuentes y callejero: © colaboradores de OpenStreetMap (ODbL) · Tiempo: Open-Meteo · Búsqueda: Nominatim.</p>
+    <p class="firma">Hecho por <a href="https://lpinzon05.github.io/">Laura Pinzón</a>, Geografía, Universidad de Sevilla. Método y código: <a href="https://github.com/lpinzon05/lpinzon05.github.io/tree/main/sevilla-a-la-sombra">GitHub</a>. Basado en su práctica de isócronas térmicas hacia refugios climáticos.</p>
+  </div>
+  <div lang="en" class="en" hidden>
+    <h2>Seville in the shade</h2>
+    <p>In a Seville summer, walking on the shady side is not a whim: at 40 °C, a few minutes in the sun matter. This map finds the walking route with the most shade at the time you choose, and tells you how much sun you avoid and how much time it costs.</p>
+    <h3>How it works</h3>
+    <p>Shade from buildings and trees was computed from <b>Spain's national LiDAR (PNOA)</b> (2020 surface model at 2 m, calibrated; 2024 LiDAR at 0.5 m in the centre), ray-tracing the sun on <b>15 July</b> hour by hour, and measured on every pavement segment (kerbs from the city's 1:500 map): 1,582 km of walking network.</p>
+    <p>Each segment costs <code>length × (1 + (β − 1) × sunlit fraction)</code>: β = 1 gives the shortest route; a higher β lets the A* algorithm take detours to gain shade. "Some", "Quite" and "A lot" are β = 1.5, 3 and 6. Times assume 1.2 m/s.</p>
+    <h3>Limits</h3>
+    <p>Shade is for a midsummer day; in spring and autumn the sun is lower and there is more shade. Hours in between are interpolated. Awnings, arcades and trees planted after the LiDAR flight are missing. Shelter opening hours can change: check them.</p>
+    <h3>Data</h3>
+    <p>LiDAR: © Instituto Geográfico Nacional (CNIG), CC BY 4.0 · 1:500 map: Seville City Planning Office · Cooling centres: Seville City Council · Fountains and streets: © OpenStreetMap contributors (ODbL) · Weather: Open-Meteo · Search: Nominatim.</p>
+    <p class="firma">Made by <a href="https://lpinzon05.github.io/#en">Laura Pinzón</a>, Geography, University of Seville. Method and code: <a href="https://github.com/lpinzon05/lpinzon05.github.io/tree/main/sevilla-a-la-sombra">GitHub</a>. Based on her study of heat-aware walking times to cooling centres.</p>
+  </div>
+</dialog>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/grafo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
