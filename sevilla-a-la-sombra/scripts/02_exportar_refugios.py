@@ -1,6 +1,6 @@
 # Paso 2: pasa las capas de refugios climáticos del proyecto de isócronas a data/refugios.csv,
 # un fichero de texto que cualquiera puede corregir en GitHub (nombre, horario, días...).
-# Uso: python 02_exportar_refugios.py refugios_actuales.gpkg [pabellones_plan_calor_2025.gpkg ...]
+# Uso: python 02_exportar_refugios.py refugios_actuales.gpkg   (solo refugios existentes, no propuestas)
 import sys, os
 import pandas as pd
 import geopandas as gpd

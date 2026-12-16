@@ -33,7 +33,7 @@ Todo se calcula **en tu navegador**: no hay servidor ni se guarda tu ubicación.
 | Fichero | Contenido | Se actualiza |
 |---|---|---|
 | `data/red.bin`, `data/red.json` | Red peatonal con % de acera al sol por hora | Al recalcular la sombra (`scripts/01_exportar_red.py`) |
-| `data/refugios.csv` → `refugios.geojson` | 7 refugios climáticos y 5 pabellones del plan de calor 2025, con horario y días | A mano, editando el CSV en GitHub |
+| `data/refugios.csv` → `refugios.geojson` | 7 refugios climáticos actuales, con horario y días | A mano, editando el CSV en GitHub |
 | `data/fuentes.geojson` | Fuentes de agua potable (OpenStreetMap) | Cada lunes, automáticamente |
 
 `scripts/actualizar.py` lo ejecuta **GitHub Actions** cada lunes (y cada vez que se edita `refugios.csv`): descarga las fuentes de OpenStreetMap con la API Overpass, comprueba el CSV de refugios (coordenadas dentro de Sevilla, horarios posibles) y regenera los GeoJSON. Si Overpass falla, se conservan los datos anteriores.
@@ -50,7 +50,7 @@ scripts/actualizar.py            fuentes OSM + refugios -> GeoJSON (solo bibliot
 
 Para probarlo en local: `python -m http.server` en la carpeta y abrir `http://localhost:8000`.
 
-**Fuentes.** LiDAR: © Instituto Geográfico Nacional, CNIG (CC BY 4.0) · Cartografía 1:500: Gerencia de Urbanismo y Medio Ambiente de Sevilla · Refugios: Ayuntamiento de Sevilla y Plan de Contingencia por Altas Temperaturas 2025 · Fuentes: © colaboradores de OpenStreetMap (ODbL) · Mapa base: OpenFreeMap / © OpenStreetMap · Tiempo: Open-Meteo · Búsqueda: Nominatim.
+**Fuentes.** LiDAR: © Instituto Geográfico Nacional, CNIG (CC BY 4.0) · Cartografía 1:500: Gerencia de Urbanismo y Medio Ambiente de Sevilla · Refugios: Ayuntamiento de Sevilla · Fuentes: © colaboradores de OpenStreetMap (ODbL) · Mapa base: OpenFreeMap / © OpenStreetMap · Tiempo: Open-Meteo · Búsqueda: Nominatim.
 
 Hecho por **Laura Pinzón Peña**, estudiante de Geografía en la Universidad de Sevilla · [Portfolio](https://lpinzon05.github.io/) · Código bajo licencia MIT; los datos, bajo la licencia de su fuente.
 
